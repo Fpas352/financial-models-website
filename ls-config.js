@@ -469,6 +469,39 @@ const LS_PRODUCTS = {
     freeUrl: "https://sfsmodels.lemonsqueezy.com/checkout/buy/c5b0e09e-8b6d-42b5-9fe6-419c49b55939",
     checkoutEmbed: true,
   },
+
+  // Added 4 Dec 2026. The four December models.
+  "model-validation": {
+    name: "Model Validation Toolkit",
+    price: "£399",
+    buyUrl: "https://sfsmodels.lemonsqueezy.com/checkout/buy/d295724f-7278-46cd-9726-3776e5dfa1ab",
+    freeUrl: "https://sfsmodels.lemonsqueezy.com/checkout/buy/93c22748-d0f3-46ce-b828-2669e1e2a9d8",
+    checkoutEmbed: true,
+  },
+
+  "climate-risk": {
+    name: "Climate Risk Scenario Model",
+    price: "£399",
+    buyUrl: "https://sfsmodels.lemonsqueezy.com/checkout/buy/1e93449b-ad42-43cf-a1b9-787147cdf5c0",
+    freeUrl: "https://sfsmodels.lemonsqueezy.com/checkout/buy/3f7bf557-347c-462c-8bdf-79e715db5622",
+    checkoutEmbed: true,
+  },
+
+  "ftp": {
+    name: "Funds Transfer Pricing (FTP) Model",
+    price: "£299",
+    buyUrl: "https://sfsmodels.lemonsqueezy.com/checkout/buy/241584d7-90f8-4385-9558-371505b82117",
+    freeUrl: "https://sfsmodels.lemonsqueezy.com/checkout/buy/a91d6b8a-a851-4aff-8374-7c233f4d1484",
+    checkoutEmbed: true,
+  },
+
+  "liquidity-survival": {
+    name: "Liquidity Survival Horizon Model",
+    price: "£299",
+    buyUrl: "https://sfsmodels.lemonsqueezy.com/checkout/buy/e192ff30-afb7-4030-97f6-71a0c6165280",
+    freeUrl: "https://sfsmodels.lemonsqueezy.com/checkout/buy/f6cfa0cc-b7e1-4686-b04d-43d9c1c8588d",
+    checkoutEmbed: true,
+  },
 };
 
 // Make available to ES modules

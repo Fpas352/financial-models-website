@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liquidity Survival Horizon Model in Excel | SFS Models</title>
+<meta name="description" content="Liquidity stress test in Excel. 12 months of stressed cash flows in 21 buckets, counterbalancing capacity, survival days with and without the central bank.">
+<meta name="keywords" content="liquidity survival horizon model, liquidity stress test excel, counterbalancing capacity, net cumulative cash flow, ilaap stress testing">
+<link rel="canonical" href="https://sfsmodels.org/liquidity-survival-horizon-model-excel.html">
+
+<!-- Open Graph / social -->
+<meta property="og:type" content="product">
+<meta property="og:title" content="Liquidity Survival Horizon Model in Excel | SFS Models">
+<meta property="og:description" content="Liquidity stress test in Excel. 12 months of stressed cash flows in 21 buckets, counterbalancing capacity, survival days with and without the central bank.">
+<meta property="og:url" content="https://sfsmodels.org/liquidity-survival-horizon-model-excel.html">
+<meta property="og:site_name" content="SFS Models">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Liquidity Survival Horizon Model in Excel | SFS Models">
+<meta name="twitter:description" content="Liquidity stress test in Excel. 12 months of stressed cash flows in 21 buckets, counterbalancing capacity, survival days with and without the central bank.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": "Liquidity Survival Horizon Model",
+  "description": "Liquidity stress test in Excel. 12 months of stressed cash flows in 21 buckets, counterbalancing capacity, survival days with and without the central bank.",
+  "brand": {
+    "@type": "Brand",
+    "name": "SFS Models"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "299",
+    "priceCurrency": "GBP",
+    "availability": "https://schema.org/InStock",
+    "url": "https://sfsmodels.org/liquidity-survival-horizon-model-excel.html",
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "GB",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+    }
+  },
+  "image": "https://sfsmodels.org/images/sfs-models-card.png"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is this different from the LCR Model?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The LCR Model calculates the regulatory ratio on the prescribed 30-day stress. This model uses your own behavioural assumptions over twelve months and reports how long the bank survives, which is the measure most ILAAPs and risk appetite statements use."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it include interest flows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Principal flows only, with no new business beyond the reinvestment of maturing loans. That is the usual convention for a survival horizon."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the NCCF tab the OSFI return?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It follows the structure of the OSFI net cumulative cash flow metric on illustrative assumptions so you can see the shape of the measure. It does not replicate the return."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I change the time buckets?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The bucket boundaries are inputs on INPUTS. The default is daily for the first week, weekly to day 30, then monthly to twelve months."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I see it before I buy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The free sample shows every tab, chart and check with real results on the demo bank, plus one engine tab with live formulas."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23C9A84C'/><text x='16' y='23' font-family='system-ui' font-size='20' font-weight='700' fill='%230A0C10' text-anchor='middle'>S</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<!-- SFS-ANALYTICS -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "7852444a13cc4cc78cdb4162c284e1de"}'></script>
+<!-- /SFS-ANALYTICS -->
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="index.html" class="logo">SFS Models</a>
+      <ul class="nav-links">
+        <li><a href="models.html">Models</a></li>
+        <li><a href="previews.html">Preview Models</a></li>
+        <li><a href="free-samples.html">Free Samples</a></li>
+          <li><a href="/research/">Method Notes</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="contact.html" class="btn btn-primary btn-sm">Get a Custom Model</a>
+      </div>
+      <button class="hamburger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content">
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>Liquidity Survival Horizon Model</h1>
+      <p>Project the bank's principal cash flows for twelve months in 21 time buckets, stress them product by product, and set the cumulative outflow against the liquid assets available at each point. The survival horizon is the day the position first turns negative, reported on market sources alone and with central bank facilities.</p>
+      <p style="margin-top:1.5rem;">
+        <a href="https://sfsmodels.lemonsqueezy.com/checkout/buy/e192ff30-afb7-4030-97f6-71a0c6165280" target="_blank" rel="noopener" class="btn btn-primary ls-buy-btn" data-model-id="liquidity-survival">Buy Now - &pound;299</a>
+        &nbsp;&nbsp;
+        <a href="https://sfsmodels.lemonsqueezy.com/checkout/buy/f6cfa0cc-b7e1-4686-b04d-43d9c1c8588d" target="_blank" rel="noopener" class="btn btn-secondary ls-free-btn" data-model-id="liquidity-survival">Download the Free Sample</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- THE PROBLEM -->
+  <section class="section">
+    <div class="container" style="max-width:760px;">
+      <h2>The problem it solves</h2>
+      <p style="line-height:1.7; margin-top:1rem;">The LCR answers one question: does the bank survive a prescribed 30-day stress. Boards and supervisors increasingly ask a different one: under our own assumptions, how many days do we have, and how many more does the central bank buy us.</p>
+      <p style="line-height:1.7; margin-top:1rem;">Answering it needs a maturity ladder, behavioural outflow rates, haircuts, encumbrance and the timing of when each liquid asset can actually be turned into cash. This model joins those pieces and reports the answer in days, against the risk appetite.</p>
+      <h2 style="margin-top:2.5rem;">Who it's for</h2>
+      <p style="line-height:1.7; margin-top:1rem;">Treasury and liquidity risk teams at smaller banks and building societies. Teams preparing the ILAAP stress testing section or the liquidity pages of the recovery plan. ALCO and risk committee members who set the survival appetite.</p>
+    </div>
+  </section>
+
+  <!-- WHAT'S IN THE MODEL -->
+  <section class="section" style="background:var(--bg-alt, #0f1117);">
+    <div class="container" style="max-width:900px;">
+      <h2>What's in the model</h2>
+      <p style="color:var(--text-muted); margin-top:0.75rem;">Every workbook opens on a COVER tab with instructions and a linked tab index. Then:</p>
+      <div style="display:grid; gap:1.25rem; margin-top:2rem;">
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">INPUTS</h4><p style="margin:0; color:var(--text-muted);">Scenario selector, balances, the liquid asset portfolio, central bank facilities, behavioural stress assumptions, risk appetite, early warning thresholds and the bucket structure.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">CONTRACTUAL</h4><p style="margin:0; color:var(--text-muted);">The contractual maturity ladder for each term product, tied back to the balance sheet.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">STRESSED</h4><p style="margin:0; color:var(--text-muted);">Stressed inflows and outflows by product and bucket for the live scenario.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">COUNTERBALANCING</h4><p style="margin:0; color:var(--text-muted);">Liquid assets after haircuts and encumbrance, the timing of monetisation, and central bank facilities with the collateral they use.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">SURVIVAL</h4><p style="margin:0; color:var(--text-muted);">Net stressed cash flow, cumulative gap, the liquidity position and the survival horizon, interpolated within the bucket where it turns negative.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">SCENARIOS</h4><p style="margin:0; color:var(--text-muted);">The same engine run for all three scenarios side by side, against the appetite for each.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">NCCF</h4><p style="margin:0; color:var(--text-muted);">A net cumulative cash flow in the structure of the OSFI metric, on a separate illustrative assumption set, with the horizon in months.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">LIMITS</h4><p style="margin:0; color:var(--text-muted);">Survival horizon against risk appetite and early warning thresholds, with RAG status.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">OUTPUTS</h4><p style="margin:0; color:var(--text-muted);">One-page summary and charts.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">CHECKS</h4><p style="margin:0; color:var(--text-muted);">35 integrity checks.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">NOTES</h4><p style="margin:0; color:var(--text-muted);">Method stage by stage and how the results relate to supervisory liquidity metrics.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFFERENTIATORS -->
+  <section class="section">
+    <div class="container" style="max-width:900px;">
+      <h2>What makes it different</h2>
+      <div style="display:grid; gap:1.5rem; margin-top:2rem;">
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">Survival in days, two ways</h3><p style="margin:0; line-height:1.7;">The horizon is reported on market sources of liquidity alone and with central bank facilities added, so the board can see how much of the bank's resilience depends on the central bank.</p></div>
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">Liquid assets that take time to sell</h3><p style="margin:0; line-height:1.7;">Each class of liquid asset has a haircut, an encumbered share and a number of days before it can be monetised. Collateral pledged to the central bank is freed again when the drawing is repaid.</p></div>
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">Behavioural stress by product</h3><p style="margin:0; line-height:1.7;">Run-off rates for retail, SME and corporate deposits, rollover rates on wholesale and term funding, drawdowns on undrawn commitments, collateral calls on a downgrade and the reinvestment of maturing loans are all inputs that change with the scenario.</p></div>
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">Three severities on one page</h3><p style="margin:0; line-height:1.7;">Base is a moderate combined idiosyncratic and market-wide stress, Downside a severe one, Upside a mild market-wide stress. SCENARIOS runs all three at once so their horizons can be set against the appetite for each.</p></div>
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">Ties back to the balance sheet</h3><p style="margin:0; line-height:1.7;">The contractual ladder must add up to the balances on INPUTS, and CHECKS proves it does.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPEC + CTA -->
+  <section class="section" style="background:var(--bg-alt, #0f1117);">
+    <div class="container" style="max-width:760px; text-align:center;">
+      <h2>Specifications</h2>
+      <p style="font-size:1.05rem; line-height:1.7; margin:1.5rem 0;">Excel (.xlsx) &middot; 13 tabs &middot; 21 time buckets &middot; 12-month horizon &middot; 3 stress scenarios &middot; 35 integrity checks &middot; no macros &middot; instant download</p>
+      <p style="margin-top:2rem;">
+        <a href="https://sfsmodels.lemonsqueezy.com/checkout/buy/e192ff30-afb7-4030-97f6-71a0c6165280" target="_blank" rel="noopener" class="btn btn-primary btn-lg ls-buy-btn" data-model-id="liquidity-survival">Buy Now - &pound;299</a>
+        &nbsp;&nbsp;
+        <a href="https://sfsmodels.lemonsqueezy.com/checkout/buy/f6cfa0cc-b7e1-4686-b04d-43d9c1c8588d" target="_blank" rel="noopener" class="btn btn-secondary btn-lg ls-free-btn" data-model-id="liquidity-survival">Download the Free Sample</a>
+      </p>
+      <p style="color:var(--text-muted); font-size:0.9rem; margin-top:1rem;">The free sample shows every tab with real results &middot; one-time purchase, no subscription &middot; secure checkout via Lemon Squeezy &middot; prices exclude VAT, added at checkout where applicable</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container" style="max-width:760px;">
+      <h2>Frequently asked questions</h2>
+      <div style="display:grid; gap:1.5rem; margin-top:2rem;">
+        <div><h4 style="margin:0 0 0.5rem;">How is this different from the LCR Model?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">The LCR Model calculates the regulatory ratio on the prescribed 30-day stress. This model uses your own behavioural assumptions over twelve months and reports how long the bank survives, which is the measure most ILAAPs and risk appetite statements use.</p></div>
+        <div><h4 style="margin:0 0 0.5rem;">Does it include interest flows?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">No. Principal flows only, with no new business beyond the reinvestment of maturing loans. That is the usual convention for a survival horizon.</p></div>
+        <div><h4 style="margin:0 0 0.5rem;">Is the NCCF tab the OSFI return?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">No. It follows the structure of the OSFI net cumulative cash flow metric on illustrative assumptions so you can see the shape of the measure. It does not replicate the return.</p></div>
+        <div><h4 style="margin:0 0 0.5rem;">Can I change the time buckets?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">Yes. The bucket boundaries are inputs on INPUTS. The default is daily for the first week, weekly to day 30, then monthly to twelve months.</p></div>
+        <div><h4 style="margin:0 0 0.5rem;">Can I see it before I buy?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">Yes. The free sample shows every tab, chart and check with real results on the demo bank, plus one engine tab with live formulas.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED -->
+  <section class="section" style="background:var(--bg-alt, #0f1117);">
+    <div class="container" style="max-width:760px;">
+      <h2>Related</h2>
+      <ul style="list-style:none; padding:0; margin-top:1.5rem; display:grid; gap:0.75rem;">
+        <li><a href="/lcr-model-excel.html" style="color:#C9A84C;">&rarr; LCR Model</a></li>
+        <li><a href="/ilaap-model-excel.html" style="color:#C9A84C;">&rarr; ILAAP Model</a></li>
+        <li><a href="/funds-transfer-pricing-model-excel.html" style="color:#C9A84C;">&rarr; Funds Transfer Pricing (FTP) Model</a></li>
+        <li><a href="/models.html" style="color:#C9A84C;">&rarr; Full Model Catalogue</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section">
+    <div class="container" style="max-width:760px;">
+      <h2>About SFS Models</h2>
+      <p>SFS Models builds institutional-grade Excel financial models for banking and finance professionals, built by a banking practitioner. Open formulas, no VBA, every number traceable to an input, and a CHECKS tab in every workbook.</p>
+      <p style="margin-top:1rem;"><a href="/models.html" class="btn btn-secondary">Browse the full catalogue</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">SFS Models</a>
+        <p>Institutional-grade financial models for banks, fintechs, and advisory firms. Pre-built or custom.</p>
+          <!-- SFS-LINKEDIN --><p class="footer-follow" style="margin-top:0.75rem;"><a href="https://www.linkedin.com/company/sfs-models/" target="_blank" rel="noopener" style="color:#C9A84C;">Follow SFS Models on LinkedIn &rarr;</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Models</h4>
+        <ul>
+          <li><a href="models.html#banking-lending">Banking &amp; Lending</a></li>
+          <li><a href="models.html#treasury-capital-markets">Treasury</a></li>
+          <li><a href="models.html#risk-regulatory">Risk &amp; Regulatory</a></li>
+          <li><a href="models.html#valuation-corporate-finance">Valuation</a></li>
+          <li><a href="models.html#fpa-management-reporting">FP&amp;A</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="about.html#methodology">Methodology</a></li>
+          <li><a href="pricing.html#faq">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 SFS Models. All rights reserved.</span>
+      <span><a href="terms.html">Terms &amp; Conditions</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; London, UK &middot; sfsmodels362@gmail.com</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/scripts.js"></script>
+</body>
+</html>

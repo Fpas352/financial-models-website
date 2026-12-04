@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PD and LGD Model Validation Toolkit in Excel | SFS Models</title>
+<meta name="description" content="PD and LGD model validation in Excel. AUROC, Gini, KS, binomial and Jeffreys tests, PSI, CSI, LGD back-test, ECL impact and a RAG scorecard.">
+<meta name="keywords" content="model validation excel, pd model validation, gini auroc excel, binomial test pd calibration, psi csi stability, lgd backtesting">
+<link rel="canonical" href="https://sfsmodels.org/model-validation-toolkit-excel.html">
+
+<!-- Open Graph / social -->
+<meta property="og:type" content="product">
+<meta property="og:title" content="PD and LGD Model Validation Toolkit in Excel | SFS Models">
+<meta property="og:description" content="PD and LGD model validation in Excel. AUROC, Gini, KS, binomial and Jeffreys tests, PSI, CSI, LGD back-test, ECL impact and a RAG scorecard.">
+<meta property="og:url" content="https://sfsmodels.org/model-validation-toolkit-excel.html">
+<meta property="og:site_name" content="SFS Models">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="PD and LGD Model Validation Toolkit in Excel | SFS Models">
+<meta name="twitter:description" content="PD and LGD model validation in Excel. AUROC, Gini, KS, binomial and Jeffreys tests, PSI, CSI, LGD back-test, ECL impact and a RAG scorecard.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": "Model Validation Toolkit",
+  "description": "PD and LGD model validation in Excel. AUROC, Gini, KS, binomial and Jeffreys tests, PSI, CSI, LGD back-test, ECL impact and a RAG scorecard.",
+  "brand": {
+    "@type": "Brand",
+    "name": "SFS Models"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "399",
+    "priceCurrency": "GBP",
+    "availability": "https://schema.org/InStock",
+    "url": "https://sfsmodels.org/model-validation-toolkit-excel.html",
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "GB",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+    }
+  },
+  "image": "https://sfsmodels.org/images/sfs-models-card.png"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which kinds of model does it validate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rating-based PD models with a master scale, such as internal rating systems and IFRS 9 PD models built on grades, and the LGD models used beside them. It works on grade-level counts, so you do not need to load an obligor-level file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I change the RAG thresholds?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every threshold and significance level is an input on INPUTS. The defaults follow common practice: for example amber below a Gini of 0.60 and red below 0.50, and amber above a PSI of 0.10 and red above 0.25."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it cover qualitative validation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It covers the quantitative tests and the inventory register. Conceptual soundness, data quality and use test reviews remain the validator's job, and NOTES points to where they fit in E-23 and SS1/23."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are there macros?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Open formulas, no VBA. Every result traces back to the data on DATA and the settings on INPUTS."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I see it before I buy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The free sample shows every tab, chart and check with real results on the demo portfolio, plus one test tab with live formulas."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23C9A84C'/><text x='16' y='23' font-family='system-ui' font-size='20' font-weight='700' fill='%230A0C10' text-anchor='middle'>S</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<!-- SFS-ANALYTICS -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "7852444a13cc4cc78cdb4162c284e1de"}'></script>
+<!-- /SFS-ANALYTICS -->
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="index.html" class="logo">SFS Models</a>
+      <ul class="nav-links">
+        <li><a href="models.html">Models</a></li>
+        <li><a href="previews.html">Preview Models</a></li>
+        <li><a href="free-samples.html">Free Samples</a></li>
+          <li><a href="/research/">Method Notes</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="contact.html" class="btn btn-primary btn-sm">Get a Custom Model</a>
+      </div>
+      <button class="hamburger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content">
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>Model Validation Toolkit</h1>
+      <p>Enter the master scale, default counts by grade, scorecard characteristic bins, the migration matrix and closed LGD workouts. The workbook runs the standard quantitative tests on discrimination, calibration, stability and LGD, gives each one a red, amber or green status, and estimates what recalibration would do to 12-month ECL.</p>
+      <p style="margin-top:1.5rem;">
+        <a href="https://sfsmodels.lemonsqueezy.com/checkout/buy/d295724f-7278-46cd-9726-3776e5dfa1ab" target="_blank" rel="noopener" class="btn btn-primary ls-buy-btn" data-model-id="model-validation">Buy Now - &pound;399</a>
+        &nbsp;&nbsp;
+        <a href="https://sfsmodels.lemonsqueezy.com/checkout/buy/93c22748-d0f3-46ce-b828-2669e1e2a9d8" target="_blank" rel="noopener" class="btn btn-secondary ls-free-btn" data-model-id="model-validation">Download the Free Sample</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- THE PROBLEM -->
+  <section class="section">
+    <div class="container" style="max-width:760px;">
+      <h2>The problem it solves</h2>
+      <p style="line-height:1.7; margin-top:1rem;">Annual validation of a rating model repeats the same tests every year: the CAP curve and Gini, a binomial test grade by grade, population stability, an LGD back-test. In many banks each one lives in a different spreadsheet built by someone who has since moved on, and the results are copied into the validation report by hand.</p>
+      <p style="line-height:1.7; margin-top:1rem;">This toolkit puts the tests in one workbook with thresholds you set, so the validator spends the time on judgement rather than on rebuilding the arithmetic. The scenario overlay shows how close each test sits to its next RAG boundary, which is the question a model risk committee usually asks next.</p>
+      <h2 style="margin-top:2.5rem;">Who it's for</h2>
+      <p style="line-height:1.7; margin-top:1rem;">Model validation and model risk teams at smaller banks, building societies and specialist lenders. Credit risk teams preparing the annual monitoring pack for an internal rating model or an IFRS 9 PD model. Internal audit and consultants who need an independent re-performance of a validation.</p>
+    </div>
+  </section>
+
+  <!-- WHAT'S IN THE MODEL -->
+  <section class="section" style="background:var(--bg-alt, #0f1117);">
+    <div class="container" style="max-width:900px;">
+      <h2>What's in the model</h2>
+      <p style="color:var(--text-muted); margin-top:0.75rem;">Every workbook opens on a COVER tab with instructions and a linked tab index. Then:</p>
+      <div style="display:grid; gap:1.25rem; margin-top:2rem;">
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">INPUTS</h4><p style="margin:0; color:var(--text-muted);">Scenario overlay, significance levels, discrimination, calibration and stability thresholds, the PD floor, exposure and LGD by grade, and validation frequency by model tier.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">DATA</h4><p style="margin:0; color:var(--text-muted);">Demo validation samples: a ten-grade master scale with development and current default counts, four scorecard characteristics in five bins each, the grade migration matrix and 150 closed LGD workouts.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">SCENARIO</h4><p style="margin:0; color:var(--text-muted);">The current sample after the scenario overlay, with all three scenarios side by side.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">DISCRIMINATION</h4><p style="margin:0; color:var(--text-muted);">CAP and ROC curves, AUROC, Gini and KS, the change against development, and a test of whether AUROC has fallen significantly.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">CALIBRATION</h4><p style="margin:0; color:var(--text-muted);">Binomial and Jeffreys tests grade by grade, a correlation-adjusted binomial test, central tendency and Hosmer-Lemeshow.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">STABILITY</h4><p style="margin:0; color:var(--text-muted);">Population stability index, characteristic stability index for each scorecard variable, and the grade migration matrix.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">LGD_BACKTEST</h4><p style="margin:0; color:var(--text-muted);">Realised against predicted LGD for five segments, with a t-test and RAG status for each.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">ECL_IMPACT</h4><p style="margin:0; color:var(--text-muted);">12-month ECL before and after recalibrating PD, and optionally LGD, to observed outcomes.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">INVENTORY</h4><p style="margin:0; color:var(--text-muted);">Model inventory register: tier, owner, last and next validation date, open findings and RAG.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">NOTES</h4><p style="margin:0; color:var(--text-muted);">Method for every test and how the tabs relate to OSFI Guideline E-23 and PRA SS1/23.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">OUTPUTS</h4><p style="margin:0; color:var(--text-muted);">One-page validation scorecard with the headline measures and charts.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">CHECKS</h4><p style="margin:0; color:var(--text-muted);">51 integrity checks.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFFERENTIATORS -->
+  <section class="section">
+    <div class="container" style="max-width:900px;">
+      <h2>What makes it different</h2>
+      <div style="display:grid; gap:1.5rem; margin-top:2rem;">
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">Discrimination with a significance test</h3><p style="margin:0; line-height:1.7;">AUROC, Gini and KS are compared with the development sample, and the drop in AUROC is tested for significance, so a fall from 0.80 to 0.77 can be called noise or deterioration on evidence.</p></div>
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">Calibration grade by grade</h3><p style="margin:0; line-height:1.7;">Binomial and Jeffreys tests run on every grade of the master scale. Because defaults within a portfolio are correlated, a one-factor adjusted binomial test sits beside the standard one, which stops a mild downturn year flagging every grade red.</p></div>
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">Stability down to the characteristic</h3><p style="margin:0; line-height:1.7;">PSI on the grade distribution tells you the population has moved. CSI on each scorecard characteristic tells you which variable moved it.</p></div>
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">LGD back-tested on closed workouts</h3><p style="margin:0; line-height:1.7;">Realised LGD on 150 demo workouts is compared with the model's prediction by segment, with a t-test on the difference.</p></div>
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">What it would cost to fix</h3><p style="margin:0; line-height:1.7;">ECL_IMPACT recalibrates PDs to observed default rates and shows the change in 12-month ECL, which is usually the number the CFO wants before agreeing to a recalibration.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPEC + CTA -->
+  <section class="section" style="background:var(--bg-alt, #0f1117);">
+    <div class="container" style="max-width:760px; text-align:center;">
+      <h2>Specifications</h2>
+      <p style="font-size:1.05rem; line-height:1.7; margin:1.5rem 0;">Excel (.xlsx) &middot; 14 tabs &middot; 10-grade master scale &middot; 150 LGD workouts &middot; 51 integrity checks &middot; no macros &middot; instant download</p>
+      <p style="margin-top:2rem;">
+        <a href="https://sfsmodels.lemonsqueezy.com/checkout/buy/d295724f-7278-46cd-9726-3776e5dfa1ab" target="_blank" rel="noopener" class="btn btn-primary btn-lg ls-buy-btn" data-model-id="model-validation">Buy Now - &pound;399</a>
+        &nbsp;&nbsp;
+        <a href="https://sfsmodels.lemonsqueezy.com/checkout/buy/93c22748-d0f3-46ce-b828-2669e1e2a9d8" target="_blank" rel="noopener" class="btn btn-secondary btn-lg ls-free-btn" data-model-id="model-validation">Download the Free Sample</a>
+      </p>
+      <p style="color:var(--text-muted); font-size:0.9rem; margin-top:1rem;">The free sample shows every tab with real results &middot; one-time purchase, no subscription &middot; secure checkout via Lemon Squeezy &middot; prices exclude VAT, added at checkout where applicable</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container" style="max-width:760px;">
+      <h2>Frequently asked questions</h2>
+      <div style="display:grid; gap:1.5rem; margin-top:2rem;">
+        <div><h4 style="margin:0 0 0.5rem;">Which kinds of model does it validate?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">Rating-based PD models with a master scale, such as internal rating systems and IFRS 9 PD models built on grades, and the LGD models used beside them. It works on grade-level counts, so you do not need to load an obligor-level file.</p></div>
+        <div><h4 style="margin:0 0 0.5rem;">Can I change the RAG thresholds?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">Yes. Every threshold and significance level is an input on INPUTS. The defaults follow common practice: for example amber below a Gini of 0.60 and red below 0.50, and amber above a PSI of 0.10 and red above 0.25.</p></div>
+        <div><h4 style="margin:0 0 0.5rem;">Does it cover qualitative validation?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">No. It covers the quantitative tests and the inventory register. Conceptual soundness, data quality and use test reviews remain the validator's job, and NOTES points to where they fit in E-23 and SS1/23.</p></div>
+        <div><h4 style="margin:0 0 0.5rem;">Are there macros?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">No. Open formulas, no VBA. Every result traces back to the data on DATA and the settings on INPUTS.</p></div>
+        <div><h4 style="margin:0 0 0.5rem;">Can I see it before I buy?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">Yes. The free sample shows every tab, chart and check with real results on the demo portfolio, plus one test tab with live formulas.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED -->
+  <section class="section" style="background:var(--bg-alt, #0f1117);">
+    <div class="container" style="max-width:760px;">
+      <h2>Related</h2>
+      <ul style="list-style:none; padding:0; margin-top:1.5rem; display:grid; gap:0.75rem;">
+        <li><a href="/ifrs9-loan-level-ecl-model-excel.html" style="color:#C9A84C;">&rarr; IFRS 9 ECL Model: Loan-Level Edition</a></li>
+        <li><a href="/credit-stress-test-model-excel.html" style="color:#C9A84C;">&rarr; Credit Stress Test &amp; Capital Model</a></li>
+        <li><a href="/climate-risk-scenario-model-excel.html" style="color:#C9A84C;">&rarr; Climate Risk Scenario Model</a></li>
+        <li><a href="/models.html" style="color:#C9A84C;">&rarr; Full Model Catalogue</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section">
+    <div class="container" style="max-width:760px;">
+      <h2>About SFS Models</h2>
+      <p>SFS Models builds institutional-grade Excel financial models for banking and finance professionals, built by a banking practitioner. Open formulas, no VBA, every number traceable to an input, and a CHECKS tab in every workbook.</p>
+      <p style="margin-top:1rem;"><a href="/models.html" class="btn btn-secondary">Browse the full catalogue</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">SFS Models</a>
+        <p>Institutional-grade financial models for banks, fintechs, and advisory firms. Pre-built or custom.</p>
+          <!-- SFS-LINKEDIN --><p class="footer-follow" style="margin-top:0.75rem;"><a href="https://www.linkedin.com/company/sfs-models/" target="_blank" rel="noopener" style="color:#C9A84C;">Follow SFS Models on LinkedIn &rarr;</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Models</h4>
+        <ul>
+          <li><a href="models.html#banking-lending">Banking &amp; Lending</a></li>
+          <li><a href="models.html#treasury-capital-markets">Treasury</a></li>
+          <li><a href="models.html#risk-regulatory">Risk &amp; Regulatory</a></li>
+          <li><a href="models.html#valuation-corporate-finance">Valuation</a></li>
+          <li><a href="models.html#fpa-management-reporting">FP&amp;A</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="about.html#methodology">Methodology</a></li>
+          <li><a href="pricing.html#faq">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 SFS Models. All rights reserved.</span>
+      <span><a href="terms.html">Terms &amp; Conditions</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; London, UK &middot; sfsmodels362@gmail.com</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/scripts.js"></script>
+</body>
+</html>

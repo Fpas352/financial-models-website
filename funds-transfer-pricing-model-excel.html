@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Funds Transfer Pricing (FTP) Model in Excel | SFS Models</title>
+<meta name="description" content="Matched-maturity FTP model in Excel. Interest rate, liquidity, option and contingent liquidity charges, NMD replicating portfolios, business-line NII.">
+<meta name="keywords" content="funds transfer pricing model excel, ftp model bank, matched maturity ftp, liquidity premium ftp, replicating portfolio deposits">
+<link rel="canonical" href="https://sfsmodels.org/funds-transfer-pricing-model-excel.html">
+
+<!-- Open Graph / social -->
+<meta property="og:type" content="product">
+<meta property="og:title" content="Funds Transfer Pricing (FTP) Model in Excel | SFS Models">
+<meta property="og:description" content="Matched-maturity FTP model in Excel. Interest rate, liquidity, option and contingent liquidity charges, NMD replicating portfolios, business-line NII.">
+<meta property="og:url" content="https://sfsmodels.org/funds-transfer-pricing-model-excel.html">
+<meta property="og:site_name" content="SFS Models">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Funds Transfer Pricing (FTP) Model in Excel | SFS Models">
+<meta name="twitter:description" content="Matched-maturity FTP model in Excel. Interest rate, liquidity, option and contingent liquidity charges, NMD replicating portfolios, business-line NII.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": "Funds Transfer Pricing (FTP) Model",
+  "description": "Matched-maturity FTP model in Excel. Interest rate, liquidity, option and contingent liquidity charges, NMD replicating portfolios, business-line NII.",
+  "brand": {
+    "@type": "Brand",
+    "name": "SFS Models"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "299",
+    "priceCurrency": "GBP",
+    "availability": "https://schema.org/InStock",
+    "url": "https://sfsmodels.org/funds-transfer-pricing-model-excel.html",
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "GB",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+    }
+  },
+  "image": "https://sfsmodels.org/images/sfs-models-card.png"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is it a projection model?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is an annual run-rate on current balances at current customer rates, with FTP struck on today's curve. That is the marginal view used for pricing and for allocating current income. The earnings effect of rate moves on the repricing profile belongs in an IRRBB model."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use my own products?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The product list, balances, rates, tenors, option costs and outflow rates are all inputs. Each product is assigned to retail, SME, corporate or treasury."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does the contingent liquidity charge come from?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "By default from LCR outflow rates as the measure of stressed outflow. If your bank has internal stress outflow rates, enter those instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it handle more than one currency?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One currency per copy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I see it before I buy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The free sample shows every tab, chart and check with real results on the demo bank, plus one engine tab with live formulas."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23C9A84C'/><text x='16' y='23' font-family='system-ui' font-size='20' font-weight='700' fill='%230A0C10' text-anchor='middle'>S</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<!-- SFS-ANALYTICS -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "7852444a13cc4cc78cdb4162c284e1de"}'></script>
+<!-- /SFS-ANALYTICS -->
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="index.html" class="logo">SFS Models</a>
+      <ul class="nav-links">
+        <li><a href="models.html">Models</a></li>
+        <li><a href="previews.html">Preview Models</a></li>
+        <li><a href="free-samples.html">Free Samples</a></li>
+          <li><a href="/research/">Method Notes</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="contact.html" class="btn btn-primary btn-sm">Get a Custom Model</a>
+      </div>
+      <button class="hamburger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content">
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>Funds Transfer Pricing (FTP) Model</h1>
+      <p>Price every product on the balance sheet against a matched-maturity FTP curve, then split the bank's net interest income between the business lines that write the assets and gather the deposits and the central treasury book that runs the mismatch.</p>
+      <p style="margin-top:1.5rem;">
+        <a href="https://sfsmodels.lemonsqueezy.com/checkout/buy/241584d7-90f8-4385-9558-371505b82117" target="_blank" rel="noopener" class="btn btn-primary ls-buy-btn" data-model-id="ftp">Buy Now - &pound;299</a>
+        &nbsp;&nbsp;
+        <a href="https://sfsmodels.lemonsqueezy.com/checkout/buy/a91d6b8a-a851-4aff-8374-7c233f4d1484" target="_blank" rel="noopener" class="btn btn-secondary ls-free-btn" data-model-id="ftp">Download the Free Sample</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- THE PROBLEM -->
+  <section class="section">
+    <div class="container" style="max-width:760px;">
+      <h2>The problem it solves</h2>
+      <p style="line-height:1.7; margin-top:1rem;">Without a proper FTP framework, the business that grows long fixed-rate mortgages on short deposits looks more profitable than it is, and the cost of the liquidity buffer sits nowhere. Most smaller banks know this, and many still run a single pool rate.</p>
+      <p style="line-height:1.7; margin-top:1rem;">This model builds the full matched-maturity charge in four parts and proves that the business-line contributions and the central book add back to the bank's net interest income, which is the reconciliation every FTP review asks for first.</p>
+      <h2 style="margin-top:2.5rem;">Who it's for</h2>
+      <p style="line-height:1.7; margin-top:1rem;">Treasury and ALM teams setting or reviewing the FTP curve. Finance business partners who report business-line profitability. Pricing teams who need the true margin on a product. ALCO members who want to see where net interest income is actually earned.</p>
+    </div>
+  </section>
+
+  <!-- WHAT'S IN THE MODEL -->
+  <section class="section" style="background:var(--bg-alt, #0f1117);">
+    <div class="container" style="max-width:900px;">
+      <h2>What's in the model</h2>
+      <p style="color:var(--text-muted); margin-top:0.75rem;">Every workbook opens on a COVER tab with instructions and a linked tab index. Then:</p>
+      <div style="display:grid; gap:1.25rem; margin-top:2rem;">
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">INPUTS</h4><p style="margin:0; color:var(--text-muted);">Scenario drivers, swap and liquidity premium curves, deposit behaviour, capital allocation and the product list with balances, customer rates and tenors.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">CURVE</h4><p style="margin:0; color:var(--text-muted);">The live FTP curve, interpolated at every product and tranche tenor.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">NMD</h4><p style="margin:0; color:var(--text-muted);">Non-maturity deposits split into core and non-core, the replicating portfolio for each, and the blended FTP credit.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">PRODUCT_FTP</h4><p style="margin:0; color:var(--text-muted);">The FTP rate by component, the margin and the annual contribution for each of the 14 products.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">BUSINESS_LINES</h4><p style="margin:0; color:var(--text-muted);">Income, FTP, capital benefit and net contribution for retail, SME, corporate and treasury.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">TREASURY</h4><p style="margin:0; color:var(--text-muted);">The central book result by source, and how far the contingent liquidity charges recover the cost of the liquidity buffer.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">RECONCILIATION</h4><p style="margin:0; color:var(--text-muted);">Business lines plus the central book back to bank net interest income.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">SENSITIVITY</h4><p style="margin:0; color:var(--text-muted);">Parallel curve and liquidity premium shocks by business line.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">SCENARIOS</h4><p style="margin:0; color:var(--text-muted);">Base, Upside and Downside priced side by side.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">OUTPUTS</h4><p style="margin:0; color:var(--text-muted);">One-page summary and charts.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">CHECKS</h4><p style="margin:0; color:var(--text-muted);">32 integrity checks.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">NOTES</h4><p style="margin:0; color:var(--text-muted);">Method note for each FTP component.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFFERENTIATORS -->
+  <section class="section">
+    <div class="container" style="max-width:900px;">
+      <h2>What makes it different</h2>
+      <div style="display:grid; gap:1.5rem; margin-top:2rem;">
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">Four components, each visible</h3><p style="margin:0; line-height:1.7;">Every FTP rate is the interest rate component at the repricing tenor, plus the liquidity premium at the liquidity tenor, plus a charge for prepayment options, plus a contingent liquidity charge for the buffer the product's stressed outflows require. Each one has its own column.</p></div>
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">Deposits priced on replicating portfolios</h3><p style="margin:0; line-height:1.7;">Core balances of current accounts and instant-access savings are spread across tranches of different tenors, so a stable deposit earns a credit that reflects how long the bank can really rely on it.</p></div>
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">The buffer cost lands somewhere</h3><p style="margin:0; line-height:1.7;">Undrawn facilities and flighty deposits are charged for the liquid assets they make the bank hold, and TREASURY shows how much of the buffer's negative carry those charges recover.</p></div>
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">It adds up</h3><p style="margin:0; line-height:1.7;">Business-line contribution plus the central book equals bank net interest income, and the reconciliation is a check rather than a hope.</p></div>
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">Rate and liquidity shocks by business line</h3><p style="margin:0; line-height:1.7;">SENSITIVITY shows who wins and who loses when the curve or the liquidity premium moves, which is where most arguments about FTP start.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPEC + CTA -->
+  <section class="section" style="background:var(--bg-alt, #0f1117);">
+    <div class="container" style="max-width:760px; text-align:center;">
+      <h2>Specifications</h2>
+      <p style="font-size:1.05rem; line-height:1.7; margin:1.5rem 0;">Excel (.xlsx) &middot; 14 tabs &middot; 14 products &middot; 4 business lines &middot; 4 FTP components &middot; 32 integrity checks &middot; no macros &middot; instant download</p>
+      <p style="margin-top:2rem;">
+        <a href="https://sfsmodels.lemonsqueezy.com/checkout/buy/241584d7-90f8-4385-9558-371505b82117" target="_blank" rel="noopener" class="btn btn-primary btn-lg ls-buy-btn" data-model-id="ftp">Buy Now - &pound;299</a>
+        &nbsp;&nbsp;
+        <a href="https://sfsmodels.lemonsqueezy.com/checkout/buy/a91d6b8a-a851-4aff-8374-7c233f4d1484" target="_blank" rel="noopener" class="btn btn-secondary btn-lg ls-free-btn" data-model-id="ftp">Download the Free Sample</a>
+      </p>
+      <p style="color:var(--text-muted); font-size:0.9rem; margin-top:1rem;">The free sample shows every tab with real results &middot; one-time purchase, no subscription &middot; secure checkout via Lemon Squeezy &middot; prices exclude VAT, added at checkout where applicable</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container" style="max-width:760px;">
+      <h2>Frequently asked questions</h2>
+      <div style="display:grid; gap:1.5rem; margin-top:2rem;">
+        <div><h4 style="margin:0 0 0.5rem;">Is it a projection model?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">No. It is an annual run-rate on current balances at current customer rates, with FTP struck on today's curve. That is the marginal view used for pricing and for allocating current income. The earnings effect of rate moves on the repricing profile belongs in an IRRBB model.</p></div>
+        <div><h4 style="margin:0 0 0.5rem;">Can I use my own products?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">Yes. The product list, balances, rates, tenors, option costs and outflow rates are all inputs. Each product is assigned to retail, SME, corporate or treasury.</p></div>
+        <div><h4 style="margin:0 0 0.5rem;">Where does the contingent liquidity charge come from?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">By default from LCR outflow rates as the measure of stressed outflow. If your bank has internal stress outflow rates, enter those instead.</p></div>
+        <div><h4 style="margin:0 0 0.5rem;">Does it handle more than one currency?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">One currency per copy.</p></div>
+        <div><h4 style="margin:0 0 0.5rem;">Can I see it before I buy?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">Yes. The free sample shows every tab, chart and check with real results on the demo bank, plus one engine tab with live formulas.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED -->
+  <section class="section" style="background:var(--bg-alt, #0f1117);">
+    <div class="container" style="max-width:760px;">
+      <h2>Related</h2>
+      <ul style="list-style:none; padding:0; margin-top:1.5rem; display:grid; gap:0.75rem;">
+        <li><a href="/irrbb-model-excel.html" style="color:#C9A84C;">&rarr; IRRBB Model</a></li>
+        <li><a href="/deposit-pricing-nii-model-excel.html" style="color:#C9A84C;">&rarr; Deposit Pricing &amp; NII Model</a></li>
+        <li><a href="/liquidity-survival-horizon-model-excel.html" style="color:#C9A84C;">&rarr; Liquidity Survival Horizon Model</a></li>
+        <li><a href="/models.html" style="color:#C9A84C;">&rarr; Full Model Catalogue</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section">
+    <div class="container" style="max-width:760px;">
+      <h2>About SFS Models</h2>
+      <p>SFS Models builds institutional-grade Excel financial models for banking and finance professionals, built by a banking practitioner. Open formulas, no VBA, every number traceable to an input, and a CHECKS tab in every workbook.</p>
+      <p style="margin-top:1rem;"><a href="/models.html" class="btn btn-secondary">Browse the full catalogue</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">SFS Models</a>
+        <p>Institutional-grade financial models for banks, fintechs, and advisory firms. Pre-built or custom.</p>
+          <!-- SFS-LINKEDIN --><p class="footer-follow" style="margin-top:0.75rem;"><a href="https://www.linkedin.com/company/sfs-models/" target="_blank" rel="noopener" style="color:#C9A84C;">Follow SFS Models on LinkedIn &rarr;</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Models</h4>
+        <ul>
+          <li><a href="models.html#banking-lending">Banking &amp; Lending</a></li>
+          <li><a href="models.html#treasury-capital-markets">Treasury</a></li>
+          <li><a href="models.html#risk-regulatory">Risk &amp; Regulatory</a></li>
+          <li><a href="models.html#valuation-corporate-finance">Valuation</a></li>
+          <li><a href="models.html#fpa-management-reporting">FP&amp;A</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="about.html#methodology">Methodology</a></li>
+          <li><a href="pricing.html#faq">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 SFS Models. All rights reserved.</span>
+      <span><a href="terms.html">Terms &amp; Conditions</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; London, UK &middot; sfsmodels362@gmail.com</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/scripts.js"></script>
+</body>
+</html>
