@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basel 3.1 standardised approach for credit risk: what changes for UK banks on 1 January 2027 | SFS Models Blog</title>
+<meta name="description" content="What changes in the PRA Basel 3.1 credit risk standardised approach from 1 January 2027: mortgage loan-splitting, SME support factor removal, unrated corporates, CCFs and the output floor.">
+<link rel="canonical" href="https://sfsmodels.org/blog/basel-3-1-standardised-approach-credit-risk-uk.html">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Basel 3.1 standardised approach for credit risk: what changes for UK banks on 1 January 2027">
+<meta property="og:description" content="What changes in the PRA Basel 3.1 credit risk standardised approach from 1 January 2027: mortgage loan-splitting, SME support factor removal, unrated corporates, CCFs and the output floor.">
+<meta property="og:url" content="https://sfsmodels.org/blog/basel-3-1-standardised-approach-credit-risk-uk.html">
+<meta property="og:site_name" content="SFS Models">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Basel 3.1 standardised approach for credit risk: what changes for UK banks on 1 January 2027",
+  "description": "What changes in the PRA Basel 3.1 credit risk standardised approach from 1 January 2027: mortgage loan-splitting, SME support factor removal, unrated corporates, CCFs and the output floor.",
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04",
+  "author": { "@type": "Organization", "name": "SFS Models", "url": "https://sfsmodels.org" },
+  "publisher": { "@type": "Organization", "name": "SFS Models", "url": "https://sfsmodels.org" },
+  "mainEntityOfPage": "https://sfsmodels.org/blog/basel-3-1-standardised-approach-credit-risk-uk.html"
+}
+</script>
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23C9A84C'/><text x='16' y='23' font-family='system-ui' font-size='20' font-weight='700' fill='%230A0C10' text-anchor='middle'>S</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.blog-post { max-width: 720px; margin: 0 auto; padding: 2rem 0; }
+.blog-post h1 { font-family: 'DM Serif Display', serif; font-size: 2.4rem; line-height: 1.15; margin-bottom: 0.5rem; }
+.blog-post .meta { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem; }
+.blog-post .summary { font-size: 1.15rem; line-height: 1.55; padding: 1rem 1.25rem; border-left: 3px solid #C9A84C; background: rgba(201,168,76,0.05); margin-bottom: 2rem; }
+.blog-post h2 { font-family: 'DM Serif Display', serif; font-size: 1.55rem; margin-top: 2.2rem; margin-bottom: 0.6rem; }
+.blog-post p, .blog-post li { line-height: 1.7; font-size: 1.02rem; }
+.blog-post pre { background: rgba(0,0,0,0.06); padding: 0.9rem 1rem; border-radius: 6px; overflow-x: auto; font-size: 0.92rem; }
+.blog-post code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+.blog-post a { color: #C9A84C; }
+.blog-cta { margin: 3rem 0; padding: 1.5rem; border: 1px solid #C9A84C; border-radius: 8px; }
+.blog-cta h3 { margin-top: 0; font-family: 'DM Serif Display', serif; }
+</style>
+<!-- SFS-ANALYTICS -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "7852444a13cc4cc78cdb4162c284e1de"}'></script>
+<!-- /SFS-ANALYTICS -->
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="/index.html" class="logo">SFS Models</a>
+      <ul class="nav-links">
+        <li><a href="/models.html">Models</a></li>
+        <li><a href="/previews.html">Preview Models</a></li>
+        <li><a href="/free-samples.html">Free Samples</a></li>
+        <li><a href="/research/">Method Notes</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="/contact.html" class="btn btn-primary btn-sm">Get a Custom Model</a>
+      </div>
+      <button class="hamburger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content">
+  <article class="container blog-post">
+    <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom: 0.5rem;"><a href="/" style="color:var(--text-muted);">Home</a> &middot; <a href="/blog/" style="color:var(--text-muted);">Blog</a></p>
+    <h1>Basel 3.1 standardised approach for credit risk: what changes for UK banks on 1 January 2027</h1>
+    <p class="meta">Published 2026-12-04 &middot; SFS Models</p>
+    <p class="summary">Basel 3.1 takes effect in the UK on 1 January 2027. The changes to mortgage risk weights, SME lending, unrated corporates, conversion factors and the output floor, with the PRA references.</p>
+
+    <p>The PRA's Basel 3.1 rules take effect on Friday 1 January 2027. The date has moved three times. CP16/22 proposed 1 January 2025; PS17/23 pushed it to July 2025; PS9/24 moved it to 1 January 2026; and on 17 January 2025 the PRA, in consultation with HM Treasury, announced a further year's delay. The final rule instruments were published in PS1/26 on 20 January 2026, and the credit risk policy in them is substantially the near-final policy set out in PS9/24 in September 2024.</p>
+
+<p>For a building society or small bank on the standardised approach, the change that matters is the credit risk standardised approach itself. Almost every exposure class gets a new risk weight table, and the parallel run should already have shown the direction of travel. What follows works through the main changes in the order most finance teams meet them on their own balance sheet.</p>
+
+<h2>Residential mortgages: loan-splitting replaces the flat 35%</h2>
+
+<p>Under the current UK CRR (Article 125), a residential mortgage takes 35% on the part of the loan up to 80% of the property value. Basel 3.1 replaces this with two treatments, and the first job is deciding which one applies to each loan.</p>
+
+<p>For regulatory residential real estate exposures that are not materially dependent on cash flows generated by the property, which covers most owner-occupied lending, the PRA has adopted the loan-splitting approach. The part of the exposure up to 55% of the property value takes a 20% risk weight. The residual part takes the risk weight of the counterparty (PS9/24, chapter 2).</p>
+
+<p>A simple example shows how the arithmetic behaves. Take a £160,000 loan on a £200,000 property, an LTV of 80%. The first £110,000 (55% of value) is weighted at 20%, giving £22,000 of risk-weighted assets. The remaining £50,000 is weighted at the counterparty risk weight; if the borrower qualifies for the 75% retail treatment, that adds £37,500. Total RWA is £59,500, an effective 37.2% against 35% today. Run the same calculation at 60% LTV and the effective weight drops to about 25%. Low-LTV books gain, high-LTV books lose, and the average across a mortgage book depends on its LTV distribution far more than it did under a flat weight.</p>
+
+<p>Exposures that are materially dependent on the cash flows of the property, which in practice means most buy-to-let, are risk weighted on a whole-loan basis from an LTV grid, with weights that rise with LTV and sit above the owner-occupied equivalent. Classification therefore drives the number before any risk weight is looked up, and the materially dependent test deserves as much attention in the data as the LTV.</p>
+
+<p>Valuation rules change too. The property value is the value at origination, and PS9/24 requires a revaluation where the firm estimates, through its regular monitoring, that market value has fallen by more than 10% since the last valuation event.</p>
+
+<h2>SME lending: the support factor leaves Pillar 1</h2>
+
+<p>The CRR SME support factor, which scales down capital on qualifying SME exposures, is removed from Pillar 1. The infrastructure support factor goes with it. In their place the PRA has introduced firm-specific structural adjustments to Pillar 2A, the SME lending adjustment and the infrastructure lending adjustment, so that removing the support factors does not increase overall capital requirements for those exposures (PS9/24; PS7/25 updated the mechanics in May 2025).</p>
+
+<p>Two consequences follow. First, the Pillar 1 ratio will move even where the total requirement does not, so the Day-1 bridge needs a line for the support factor and a separate line for the Pillar 2A offset. Second, the adjustment only helps to the extent there is Pillar 2A to offset; a firm should check how the PRA has calibrated it against its own TCR rather than assume a pound-for-pound neutral outcome.</p>
+
+<p>The risk weights themselves are more favourable than before for some SME lending. Unrated corporate SMEs move to 85%, down from 100%. Qualifying retail SME exposures keep 75%, and SME transactor exposures in regulatory retail get 45%.</p>
+
+<h2>Corporate exposures</h2>
+
+<p>Unrated corporates are the area where the UK diverges most from both the Basel text and the EU. A firm applies one of two approaches to all of its unrated corporate exposures. The default is a flat 100%. Alternatively, with PRA permission, a firm can assign 65% to counterparties it assesses as investment grade and 135% to those it does not (PS9/24, paragraph 2.112). The PRA has said it will try to decide permission applications before 1 January 2027 where practicable, if a firm asks.</p>
+
+<p>For a small lender with a handful of unrated corporate names, the permission may not be worth the governance it needs: the firm has to evidence its investment grade assessment, and the 135% weight bites on everything that fails it. For a book weighted towards stronger unrated names, the 65% weight can be material. Rated corporates continue to be weighted by credit quality step, under a revised table.</p>
+
+<h2>Off-balance sheet items and conversion factors</h2>
+
+<p>The conversion factor for unconditionally cancellable commitments rises from 0% to 10%. The PRA considered and rejected the national discretion to keep 0% for certain corporate and SME arrangements, on the basis that firms do not always cancel facilities in practice (PS9/24, paragraphs 2.43 to 2.46). Credit card limits and overdraft headroom therefore start to attract capital.</p>
+
+<p>Other commitments take 40%, lower than the 50% the PRA originally proposed, with UK residential mortgage commitments (pipeline offers) at 50%. Transaction-related contingent items take 20%. For a mortgage lender, the pipeline is often the largest off-balance sheet number, and it is worth checking that offers made but not completed are captured at the right factor.</p>
+
+<h2>The output floor and its phase-in</h2>
+
+<p>The output floor limits how far internal models can reduce RWAs: total RWAs are the higher of modelled RWAs and a percentage of RWAs calculated using only the standardised approaches. The end-point is 72.5%, reached on 1 January 2030. The transitional factors in Article 92(5) were updated in PS1/26 to reflect the 2027 start, so the floor runs at 60% in 2027, 65% in 2028, 70% in 2029 and 72.5% from 2030.</p>
+
+<p>The floor applies to firms with internal model permissions. A firm wholly on the standardised approach is not bound by it, but it is still relevant: it narrows the gap between IRB and standardised risk weights over the transition, which changes the competitive position on low-LTV mortgage pricing. For the IRB lender, the floor is computed on the new standardised approaches described above, so the residential mortgage changes feed straight into whether the floor binds.</p>
+
+<h2>Putting the Day-1 number together</h2>
+
+<p>Most boards will want a single figure for the change in the CET1 ratio on 1 January 2027 and an explanation of where it came from. The cleanest way to produce one is to run both regimes on the same exposure tape and bridge the movement in steps: conversion factors, then residential classification and loan-splitting, then commercial property, corporates and SMEs, retail, institutions, the support factor removal, and finally the Pillar 2A adjustment. Each step should close, and each parameter should trace to the article it comes from in the PS1/26 rule instrument. Where the rule text leaves a point open, the treatment chosen should be written down and visible, because that is what the auditor and the PRA will ask about first.</p>
+
+<p>Firms eligible for the Small Domestic Deposit Taker regime apply a simplified version of these rules, but their Pillar 1 credit risk is still based on the Basel 3.1 standardised approach, so the changes above apply to them as well.</p>
+
+<p>This article explains the published rules. It is not regulatory advice, and each firm should work from the PRA Rulebook text and its own supervisory communications.</p>
+
+<p>Our <a href="https://sfsmodels.org/uk-basel-3-1-credit-risk-calculator-excel.html">UK Basel 3.1 Credit Risk Calculator</a> runs the current CRR and Basel 3.1 side by side on the same exposure tape, keeps every parameter on a RULES tab with its article reference, and bridges the Day-1 movement through to the CET1 ratio.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>PRA, <a href="https://www.bankofengland.co.uk/prudential-regulation/publication/2026/january/implementation-of-the-basel-3-1-final-rules-policy-statement" rel="noopener">PS1/26: Implementation of Basel 3.1, final rules</a> (20 January 2026)</li>
+<li>PRA, <a href="https://www.bankofengland.co.uk/prudential-regulation/publication/2024/september/implementation-of-the-basel-3-1-standards-near-final-policy-statement-part-2" rel="noopener">PS9/24: Implementation of the Basel 3.1 standards, near-final part 2</a> (12 September 2024)</li>
+<li>PRA, <a href="https://www.bankofengland.co.uk/prudential-regulation/publication/2025/may/sme-and-infrastructure-lending-adjustments" rel="noopener">PS7/25: Update to PS9/24 on the SME and infrastructure lending adjustments</a> (May 2025)</li>
+<li>Bank of England, <a href="https://www.bankofengland.co.uk/news/2025/january/the-pra-announces-a-delay-to-the-implementation-of-basel-3-1" rel="noopener">The PRA announces a delay to the implementation of Basel 3.1</a> (17 January 2025)</li>
+<li>PRA, <a href="https://www.bankofengland.co.uk/prudential-regulation/authorisations/capital-requirements-regulation-permissions/basel-3-1-permissions" rel="noopener">Basel 3.1 permissions</a></li>
+</ul>
+
+
+    <div class="blog-cta">
+      <h3>Get the UK Basel 3.1 Credit Risk Calculator</h3>
+      <p>The model that puts the principles in this post into practice. Bank-grade build, open formulas, no VBA. Same-day delivery.</p>
+      <p><a href="/uk-basel-3-1-credit-risk-calculator-excel.html" class="btn btn-primary">View UK Basel 3.1 Credit Risk Calculator</a> &nbsp; <a href="/free-samples.html" class="btn btn-secondary">Try a Free Sample</a></p>
+    </div>
+
+    <div class="blog-related" style="margin:2rem 0;">
+      <h3 style="font-family:'DM Serif Display', serif;">Further reading</h3>
+      <ul style="list-style:none; padding:0; display:grid; gap:0.5rem;">
+        <li><a href="/sddt-regime-decision-model-excel.html" style="color:#C9A84C;">&rarr; SDDT Regime Decision Model</a></li>
+        <li><a href="/basel-iv-rwa-model-excel.html" style="color:#C9A84C;">&rarr; Basel IV RWA Model</a></li>
+      </ul>
+    </div>
+
+    <p style="margin-top:3rem; padding-top:1.5rem; border-top:1px solid rgba(0,0,0,0.1); font-size:0.95rem;">SFS Models builds institutional-grade Excel financial models for banking and finance professionals. <a href="/models.html">Browse the catalogue</a> or get the <a href="/free-samples.html">free sample</a>.</p>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/index.html" class="logo">SFS Models</a>
+        <p>Institutional-grade financial models for banks, fintechs, and advisory firms. Pre-built or custom.</p>
+          <!-- SFS-LINKEDIN --><p class="footer-follow" style="margin-top:0.75rem;"><a href="https://www.linkedin.com/company/sfs-models/" target="_blank" rel="noopener" style="color:#C9A84C;">Follow SFS Models on LinkedIn &rarr;</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Models</h4>
+        <ul>
+          <li><a href="/models.html#banking-lending">Banking &amp; Lending</a></li>
+          <li><a href="/models.html#treasury-capital-markets">Treasury</a></li>
+          <li><a href="/models.html#risk-regulatory">Risk &amp; Regulatory</a></li>
+          <li><a href="/models.html#valuation-corporate-finance">Valuation</a></li>
+          <li><a href="/models.html#fpa-management-reporting">FP&amp;A</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about.html">About</a></li>
+          <li><a href="/about.html#methodology">Methodology</a></li>
+          <li><a href="/pricing.html#faq">FAQ</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 SFS Models. All rights reserved.</span>
+      <span><a href="/terms.html">Terms &amp; Conditions</a> &middot; <a href="/privacy.html">Privacy Policy</a> &middot; London, UK &middot; sfsmodels362@gmail.com</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/scripts.js"></script>
+</body>
+</html>
