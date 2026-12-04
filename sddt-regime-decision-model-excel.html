@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDDT Regime Decision Model in Excel: Eligibility and Capital | SFS Models</title>
+<meta name="description" content="SDDT regime model in Excel: the nine eligibility tests, capital against full Basel 3.1, the reporting saving and a draft board paper.">
+<meta name="keywords" content="sddt regime, small domestic deposit taker, strong and simple framework model, sddt eligibility criteria, sddt capital regime excel">
+<link rel="canonical" href="https://sfsmodels.org/sddt-regime-decision-model-excel.html">
+
+<!-- Open Graph / social -->
+<meta property="og:type" content="product">
+<meta property="og:title" content="SDDT Regime Decision Model in Excel: Eligibility and Capital | SFS Models">
+<meta property="og:description" content="SDDT regime model in Excel: the nine eligibility tests, capital against full Basel 3.1, the reporting saving and a draft board paper.">
+<meta property="og:url" content="https://sfsmodels.org/sddt-regime-decision-model-excel.html">
+<meta property="og:site_name" content="SFS Models">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SDDT Regime Decision Model in Excel: Eligibility and Capital | SFS Models">
+<meta name="twitter:description" content="SDDT regime model in Excel: the nine eligibility tests, capital against full Basel 3.1, the reporting saving and a draft board paper.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": "SDDT Regime Decision Model",
+  "description": "SDDT regime model in Excel: the nine eligibility tests, capital against full Basel 3.1, the reporting saving and a draft board paper.",
+  "brand": {
+    "@type": "Brand",
+    "name": "SFS Models"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "549",
+    "priceCurrency": "GBP",
+    "availability": "https://schema.org/InStock",
+    "url": "https://sfsmodels.org/sddt-regime-decision-model-excel.html",
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "GB",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+    }
+  },
+  "image": "https://sfsmodels.org/images/sfs-models-card.png"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which rules is it built on?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The PRA's final SDDT rules in PS4/26 and PS20/25, the SDDT General Application and related Rulebook parts, and the PRA's statements of policy on SDDT Pillar 2 and the opt-in process. Every threshold is on RULES with its reference."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "We missed the March 2026 deadline. Is it still useful?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Set the starting position to a later opt-in date. The model shows full Basel 3.1 from 1 January 2027 and the SDDT stack from the date you choose."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the Pillar 2A and buffer figures ours?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are estimates until the PRA communicates the firm's own. Inputs let you replace them with the figures in your letters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it produce the SC returns?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It shows illustrative summary views of the main SC templates from the model's numbers. It is a decision-support tool, not a regulatory return."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I see it before I buy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The free sample shows every tab with real results on the demo firm, values only, plus the eligibility tab with live formulas."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23C9A84C'/><text x='16' y='23' font-family='system-ui' font-size='20' font-weight='700' fill='%230A0C10' text-anchor='middle'>S</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<!-- SFS-ANALYTICS -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "7852444a13cc4cc78cdb4162c284e1de"}'></script>
+<!-- /SFS-ANALYTICS -->
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="index.html" class="logo">SFS Models</a>
+      <ul class="nav-links">
+        <li><a href="models.html">Models</a></li>
+        <li><a href="previews.html">Preview Models</a></li>
+        <li><a href="free-samples.html">Free Samples</a></li>
+          <li><a href="/research/">Method Notes</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="contact.html" class="btn btn-primary btn-sm">Get a Custom Model</a>
+      </div>
+      <button class="hamburger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content">
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>SDDT Regime Decision Model</h1>
+      <p>Test the nine Small Domestic Deposit Taker criteria today and month by month over five years, compare the capital position as an SDDT and under full Basel 3.1, see which returns fall away, and put a decision paper in front of the board.</p>
+      <p style="margin-top:1.5rem;">
+        <a href="https://sfsmodels.lemonsqueezy.com/checkout/buy/ac5dd6e4-af1a-43d8-8279-1792f8548239" target="_blank" rel="noopener" class="btn btn-primary ls-buy-btn" data-model-id="sddt">Buy Now - &pound;549</a>
+        &nbsp;&nbsp;
+        <a href="https://sfsmodels.lemonsqueezy.com/checkout/buy/8e86d432-050a-406a-ad0e-982aa702fe7c" target="_blank" rel="noopener" class="btn btn-secondary ls-free-btn" data-model-id="sddt">Download the Free Sample</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- THE PROBLEM -->
+  <section class="section">
+    <div class="container" style="max-width:760px;">
+      <h2>The problem it solves</h2>
+      <p style="line-height:1.7; margin-top:1rem;">The PRA's simplified regime for small domestic deposit takers takes effect with Basel 3.1 on 1 January 2027. Firms that did not consent by the March 2026 deadline start on full Basel 3.1 and can move across later. Firms that did consent have to keep meeting the criteria, some of which are averaged over 36 months and some tested month by month.</p>
+      <p style="line-height:1.7; margin-top:1rem;">The decision turns on several numbers at once: how close the firm sits to each threshold, how much capital the single capital buffer frees against the full buffer stack, how many returns stop, and what moving costs. This model puts them in one place, under three scenarios, with the rule reference behind every threshold.</p>
+      <h2 style="margin-top:2.5rem;">Who it's for</h2>
+      <p style="line-height:1.7; margin-top:1rem;">Finance directors, chief risk officers and regulatory reporting leads at building societies and small banks with total assets well inside the £20bn threshold. Boards and audit committees weighing the opt-in. Advisers preparing an SDDT assessment for a client.</p>
+    </div>
+  </section>
+
+  <!-- WHAT'S IN THE MODEL -->
+  <section class="section" style="background:var(--bg-alt, #0f1117);">
+    <div class="container" style="max-width:900px;">
+      <h2>What's in the model</h2>
+      <p style="color:var(--text-muted); margin-top:0.75rem;">Every workbook opens on a COVER tab with instructions and a linked tab index. Then:</p>
+      <div style="display:grid; gap:1.25rem; margin-top:2rem;">
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">INPUTS</h4><p style="margin:0; color:var(--text-muted);">Scenario, starting position (consented, opting in later, or staying on full Basel 3.1), the criteria the firm answers itself, five-year drivers, capital, Pillar 2A and buffers.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">RULES</h4><p style="margin:0; color:var(--text-muted);">Every SDDT threshold and rate with its rule reference; points the PRA text does not settle are marked.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">HISTORY and PROJECTION</h4><p style="margin:0; color:var(--text-muted);">36 month-ends of the data the eligibility tests need, and five years of monthly drivers under each scenario.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">ELIGIBILITY</h4><p style="margin:0; color:var(--text-muted);">The nine criteria with the PRA's mechanics: 36-month averages, point-in-time limbs, and the trading book and FX window tests.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">HEADROOM</h4><p style="margin:0; color:var(--text-muted);">Share of each threshold used, early warning status, and the first month each test would fail under each scenario.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">BALANCE_SHEET</h4><p style="margin:0; color:var(--text-muted);">Statement of financial position, exposure classes and the derivative register.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">PILLAR1_SDDT and PILLAR1_B31</h4><p style="margin:0; color:var(--text-muted);">Pillar 1 as an SDDT and under full Basel 3.1, with the line-by-line difference.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">DEDUCTIONS</h4><p style="margin:0; color:var(--text-muted);">The SDDT single 25% threshold against the full-regime 10% and 17.65% sequence.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">BUFFERS and PILLAR2A</h4><p style="margin:0; color:var(--text-muted);">The single capital buffer against the combined and PRA buffers, and Pillar 2A by risk under each regime.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">CAPITAL_COMPARE</h4><p style="margin:0; color:var(--text-muted);">Requirements, resources and surplus under both regimes, today and over five years for each starting position.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">LEVERAGE_LE and LIQUIDITY</h4><p style="margin:0; color:var(--text-muted);">Leverage and large exposures on the simplified derivative measure, and the retail deposit ratio test for the NSFR.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">REPORTING and TEMPLATES_REMOVED</h4><p style="margin:0; color:var(--text-muted);">The returns an SDDT still submits with illustrative summary views, and the templates, cycles and disclosures that fall away, with hours saved.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">COST_BENEFIT and TRANSITION</h4><p style="margin:0; color:var(--text-muted);">Costs, savings and a five-year value of moving, a scored decision matrix, and the steps and dates for a later opt-in.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">SCENARIOS and BOARD_PAPER</h4><p style="margin:0; color:var(--text-muted);">The three scenarios side by side, and a print-ready decision paper whose recommendation follows from the numbers.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">OUTPUTS</h4><p style="margin:0; color:var(--text-muted);">One-page summary with two charts.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">CHECKS</h4><p style="margin:0; color:var(--text-muted);">51 integrity checks.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFFERENTIATORS -->
+  <section class="section">
+    <div class="container" style="max-width:900px;">
+      <h2>What makes it different</h2>
+      <div style="display:grid; gap:1.5rem; margin-top:2rem;">
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">All nine criteria, tested the way the rules test them</h3><p style="margin:0; line-height:1.7;">Total assets on a 36-month average, UK exposures on both a point-in-time and an averaged limb, trading book and FX positions on the one-in-three and six-in-twelve month windows, and the qualitative criteria the firm confirms itself.</p></div>
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">When eligibility would end</h3><p style="margin:0; line-height:1.7;">The projection runs the tests month by month for five years under each scenario, so the board sees which threshold binds first and when.</p></div>
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">Capital under both regimes</h3><p style="margin:0; line-height:1.7;">Pillar 1, deductions, Pillar 2A and buffers are calculated as an SDDT and under full Basel 3.1 on the same balance sheet, with the surplus difference in pounds and basis points.</p></div>
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">The reporting case in hours</h3><p style="margin:0; line-height:1.7;">The templates, cycles and disclosures that stop are listed, and the effort saved is costed from hours you enter.</p></div>
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">Built for the firm that missed the deadline</h3><p style="margin:0; line-height:1.7;">A firm on full Basel 3.1 from January can model a later opt-in date and see both capital stacks over time.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPEC + CTA -->
+  <section class="section" style="background:var(--bg-alt, #0f1117);">
+    <div class="container" style="max-width:760px; text-align:center;">
+      <h2>Specifications</h2>
+      <p style="font-size:1.05rem; line-height:1.7; margin:1.5rem 0;">Excel (.xlsx) &middot; 28 tabs &middot; 9 criteria &middot; 36 months of history &middot; 5-year projection &middot; 3 scenarios &middot; 51 integrity checks &middot; no macros &middot; instant download</p>
+      <p style="margin-top:2rem;">
+        <a href="https://sfsmodels.lemonsqueezy.com/checkout/buy/ac5dd6e4-af1a-43d8-8279-1792f8548239" target="_blank" rel="noopener" class="btn btn-primary btn-lg ls-buy-btn" data-model-id="sddt">Buy Now - &pound;549</a>
+        &nbsp;&nbsp;
+        <a href="https://sfsmodels.lemonsqueezy.com/checkout/buy/8e86d432-050a-406a-ad0e-982aa702fe7c" target="_blank" rel="noopener" class="btn btn-secondary btn-lg ls-free-btn" data-model-id="sddt">Download the Free Sample</a>
+      </p>
+      <p style="color:var(--text-muted); font-size:0.9rem; margin-top:1rem;">The free sample shows every tab with real results &middot; one-time purchase, no subscription &middot; secure checkout via Lemon Squeezy &middot; prices exclude VAT, added at checkout where applicable</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container" style="max-width:760px;">
+      <h2>Frequently asked questions</h2>
+      <div style="display:grid; gap:1.5rem; margin-top:2rem;">
+        <div><h4 style="margin:0 0 0.5rem;">Which rules is it built on?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">The PRA's final SDDT rules in PS4/26 and PS20/25, the SDDT General Application and related Rulebook parts, and the PRA's statements of policy on SDDT Pillar 2 and the opt-in process. Every threshold is on RULES with its reference.</p></div>
+        <div><h4 style="margin:0 0 0.5rem;">We missed the March 2026 deadline. Is it still useful?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">Yes. Set the starting position to a later opt-in date. The model shows full Basel 3.1 from 1 January 2027 and the SDDT stack from the date you choose.</p></div>
+        <div><h4 style="margin:0 0 0.5rem;">Are the Pillar 2A and buffer figures ours?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">They are estimates until the PRA communicates the firm's own. Inputs let you replace them with the figures in your letters.</p></div>
+        <div><h4 style="margin:0 0 0.5rem;">Does it produce the SC returns?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">No. It shows illustrative summary views of the main SC templates from the model's numbers. It is a decision-support tool, not a regulatory return.</p></div>
+        <div><h4 style="margin:0 0 0.5rem;">Can I see it before I buy?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">Yes. The free sample shows every tab with real results on the demo firm, values only, plus the eligibility tab with live formulas.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED -->
+  <section class="section" style="background:var(--bg-alt, #0f1117);">
+    <div class="container" style="max-width:760px;">
+      <h2>Related</h2>
+      <ul style="list-style:none; padding:0; margin-top:1.5rem; display:grid; gap:0.75rem;">
+        <li><a href="/uk-basel-3-1-credit-risk-calculator-excel.html" style="color:#C9A84C;">&rarr; UK Basel 3.1 Credit Risk Calculator</a></li>
+        <li><a href="/icaap-model-excel.html" style="color:#C9A84C;">&rarr; ICAAP Model</a></li>
+        <li><a href="/liquidity-survival-horizon-model-excel.html" style="color:#C9A84C;">&rarr; Liquidity Survival Horizon Model</a></li>
+        <li><a href="/models.html" style="color:#C9A84C;">&rarr; Full Model Catalogue</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section">
+    <div class="container" style="max-width:760px;">
+      <h2>About SFS Models</h2>
+      <p>SFS Models builds institutional-grade Excel financial models for banking and finance professionals, built by a banking practitioner. Open formulas, no VBA, every number traceable to an input, and a CHECKS tab in every workbook.</p>
+      <p style="margin-top:1rem;"><a href="/models.html" class="btn btn-secondary">Browse the full catalogue</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">SFS Models</a>
+        <p>Institutional-grade financial models for banks, fintechs, and advisory firms. Pre-built or custom.</p>
+          <!-- SFS-LINKEDIN --><p class="footer-follow" style="margin-top:0.75rem;"><a href="https://www.linkedin.com/company/sfs-models/" target="_blank" rel="noopener" style="color:#C9A84C;">Follow SFS Models on LinkedIn &rarr;</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Models</h4>
+        <ul>
+          <li><a href="models.html#banking-lending">Banking &amp; Lending</a></li>
+          <li><a href="models.html#treasury-capital-markets">Treasury</a></li>
+          <li><a href="models.html#risk-regulatory">Risk &amp; Regulatory</a></li>
+          <li><a href="models.html#valuation-corporate-finance">Valuation</a></li>
+          <li><a href="models.html#fpa-management-reporting">FP&amp;A</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="about.html#methodology">Methodology</a></li>
+          <li><a href="pricing.html#faq">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 SFS Models. All rights reserved.</span>
+      <span><a href="terms.html">Terms &amp; Conditions</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; London, UK &middot; sfsmodels362@gmail.com</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/scripts.js"></script>
+</body>
+</html>

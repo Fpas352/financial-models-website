@@ -502,6 +502,22 @@ const LS_PRODUCTS = {
     freeUrl: "https://sfsmodels.lemonsqueezy.com/checkout/buy/f6cfa0cc-b7e1-4686-b04d-43d9c1c8588d",
     checkoutEmbed: true,
   },
+
+  "basel31-sa": {
+    name: "UK Basel 3.1 Credit Risk Calculator",
+    price: "£699",
+    buyUrl: "https://sfsmodels.lemonsqueezy.com/checkout/buy/f6be6494-ac25-4672-b12b-232d533e53ab",
+    freeUrl: "https://sfsmodels.lemonsqueezy.com/checkout/buy/b81d0d84-cf85-4225-abb6-5329857ad753",
+    checkoutEmbed: true,
+  },
+
+  "sddt": {
+    name: "SDDT Regime Decision Model",
+    price: "£549",
+    buyUrl: "https://sfsmodels.lemonsqueezy.com/checkout/buy/ac5dd6e4-af1a-43d8-8279-1792f8548239",
+    freeUrl: "https://sfsmodels.lemonsqueezy.com/checkout/buy/8e86d432-050a-406a-ad0e-982aa702fe7c",
+    checkoutEmbed: true,
+  },
 };
 
 // Make available to ES modules

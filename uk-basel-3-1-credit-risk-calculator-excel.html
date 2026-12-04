@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UK Basel 3.1 Credit Risk Calculator in Excel (Standardised) | SFS Models</title>
+<meta name="description" content="UK Basel 3.1 standardised credit risk in Excel. Current CRR against the PRA&#x27;s 2027 rules loan by loan, with the Day-1 RWA bridge and CET1 impact.">
+<meta name="keywords" content="basel 3.1 calculator excel, basel 3.1 standardised approach, pra basel 3.1 risk weights, basel 3.1 mortgage risk weights, basel 3.1 impact assessment">
+<link rel="canonical" href="https://sfsmodels.org/uk-basel-3-1-credit-risk-calculator-excel.html">
+
+<!-- Open Graph / social -->
+<meta property="og:type" content="product">
+<meta property="og:title" content="UK Basel 3.1 Credit Risk Calculator in Excel (Standardised) | SFS Models">
+<meta property="og:description" content="UK Basel 3.1 standardised credit risk in Excel. Current CRR against the PRA&#x27;s 2027 rules loan by loan, with the Day-1 RWA bridge and CET1 impact.">
+<meta property="og:url" content="https://sfsmodels.org/uk-basel-3-1-credit-risk-calculator-excel.html">
+<meta property="og:site_name" content="SFS Models">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="UK Basel 3.1 Credit Risk Calculator in Excel (Standardised) | SFS Models">
+<meta name="twitter:description" content="UK Basel 3.1 standardised credit risk in Excel. Current CRR against the PRA&#x27;s 2027 rules loan by loan, with the Day-1 RWA bridge and CET1 impact.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": "UK Basel 3.1 Credit Risk Calculator",
+  "description": "UK Basel 3.1 standardised credit risk in Excel. Current CRR against the PRA's 2027 rules loan by loan, with the Day-1 RWA bridge and CET1 impact.",
+  "brand": {
+    "@type": "Brand",
+    "name": "SFS Models"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "699",
+    "priceCurrency": "GBP",
+    "availability": "https://schema.org/InStock",
+    "url": "https://sfsmodels.org/uk-basel-3-1-credit-risk-calculator-excel.html",
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "GB",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+    }
+  },
+  "image": "https://sfsmodels.org/images/sfs-models-card.png"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which rules does it implement?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The UK CRR standardised approach as in force to 31 December 2026, and the PRA's final Basel 3.1 rules in PS1/26, in force from 1 January 2027. Every parameter is on RULES with its reference."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it cover operational, market and CVA risk?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It covers credit risk under the standardised approach. Non-credit RWA is a single input under each regime so the capital ratios are complete."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if my book has more than 1,000 exposures?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter groups of loans with the same product, treatment and attributes as one row each. NOTES explains when that is exact and when it is an approximation, and how to cut the groups at the LTV thresholds to keep it exact."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work for an SDDT?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. SDDTs use the Basel 3.1 standardised approach without the due diligence uplift; a switch on INPUTS handles that."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I see it before I buy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The free sample shows every tab with real results on the demo book, values only, plus the residential real estate tab with live formulas."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23C9A84C'/><text x='16' y='23' font-family='system-ui' font-size='20' font-weight='700' fill='%230A0C10' text-anchor='middle'>S</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<!-- SFS-ANALYTICS -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "7852444a13cc4cc78cdb4162c284e1de"}'></script>
+<!-- /SFS-ANALYTICS -->
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="index.html" class="logo">SFS Models</a>
+      <ul class="nav-links">
+        <li><a href="models.html">Models</a></li>
+        <li><a href="previews.html">Preview Models</a></li>
+        <li><a href="free-samples.html">Free Samples</a></li>
+          <li><a href="/research/">Method Notes</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="contact.html" class="btn btn-primary btn-sm">Get a Custom Model</a>
+      </div>
+      <button class="hamburger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content">
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>UK Basel 3.1 Credit Risk Calculator</h1>
+      <p>Every exposure on the book is risk weighted twice: under the current UK CRR standardised approach and under the PRA's Basel 3.1 rules that take effect on 1 January 2027. The workbook explains the difference step by step and carries it through to the CET1 ratio.</p>
+      <p style="margin-top:1.5rem;">
+        <a href="https://sfsmodels.lemonsqueezy.com/checkout/buy/f6be6494-ac25-4672-b12b-232d533e53ab" target="_blank" rel="noopener" class="btn btn-primary ls-buy-btn" data-model-id="basel31-sa">Buy Now - &pound;699</a>
+        &nbsp;&nbsp;
+        <a href="https://sfsmodels.lemonsqueezy.com/checkout/buy/b81d0d84-cf85-4225-abb6-5329857ad753" target="_blank" rel="noopener" class="btn btn-secondary ls-free-btn" data-model-id="basel31-sa">Download the Free Sample</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- THE PROBLEM -->
+  <section class="section">
+    <div class="container" style="max-width:760px;">
+      <h2>The problem it solves</h2>
+      <p style="line-height:1.7; margin-top:1rem;">Basel 3.1 changes almost every standardised risk weight a building society or small bank uses. Mortgages move from a flat 35% up to 80% LTV to loan-splitting and LTV grids, unconditionally cancellable commitments pick up a 10% conversion factor, unrated banks and corporates get new scales, and the SME and infrastructure support factors leave Pillar 1. The board wants one number for Day 1 and an explanation of where it came from.</p>
+      <p style="line-height:1.7; margin-top:1rem;">Most firms are working it out in spreadsheets built for the parallel run, with rule parameters typed into formulas and no audit trail back to the PRA text. This model keeps every risk weight, conversion factor, threshold and haircut on one RULES tab with its article reference, runs both regimes on the same book, and reconciles the movement to the pound.</p>
+      <h2 style="margin-top:2.5rem;">Who it's for</h2>
+      <p style="line-height:1.7; margin-top:1rem;">Finance, regulatory reporting and capital teams at building societies and small banks on the standardised approach. Treasurers and CFOs preparing the Day-1 impact paper for the board or the ICAAP. Consultants and internal auditors who need an independent recalculation of a firm's Basel 3.1 numbers.</p>
+    </div>
+  </section>
+
+  <!-- WHAT'S IN THE MODEL -->
+  <section class="section" style="background:var(--bg-alt, #0f1117);">
+    <div class="container" style="max-width:900px;">
+      <h2>What's in the model</h2>
+      <p style="color:var(--text-muted); margin-top:0.75rem;">Every workbook opens on a COVER tab with instructions and a linked tab index. Then:</p>
+      <div style="display:grid; gap:1.25rem; margin-top:2rem;">
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">INPUTS</h4><p style="margin:0; color:var(--text-muted);">Scenario, capital resources, non-credit RWA, requirements, the firm's choices where the rules allow one, and 13 labelled switches for points the PRA text does not settle.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">RULES</h4><p style="margin:0; color:var(--text-muted);">322 regulatory parameters covering both regimes, each with its article reference, source and status.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">TAPE</h4><p style="margin:0; color:var(--text-muted);">1,000 fictitious exposures across mortgages, buy-to-let, commercial property, development, SME, corporate, retail, treasury and off-balance sheet items. Replace them with your own book.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">CLASSIFY</h4><p style="margin:0; color:var(--text-muted);">Exposure class under each regime, with the Basel 3.1 priority order, the SME and retail tests and credit quality steps.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">OFF_BALANCE</h4><p style="margin:0; color:var(--text-muted);">Conversion factors and exposure value under each regime.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">RESI_RE</h4><p style="margin:0; color:var(--text-muted);">Residential property under CRR Art 125 and under Basel 3.1: qualifying valuation, the materially dependent test, loan-splitting and the whole-loan grid.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">CRE_ADC</h4><p style="margin:0; color:var(--text-muted);">Commercial property, other real estate and development lending under both regimes.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">CORPORATE_SME</h4><p style="margin:0; color:var(--text-muted);">Rated and unrated corporates, SMEs, the investment grade treatment and specialised lending.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">RETAIL</h4><p style="margin:0; color:var(--text-muted);">Transactors, regulatory retail and other retail.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">INSTITUTIONS_SOV</h4><p style="margin:0; color:var(--text-muted);">Sovereigns, public sector bodies, MDBs, rated institutions and the SCRA grades for unrated banks, and covered bonds.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">DEFAULTED_OTHER</h4><p style="margin:0; color:var(--text-muted);">Defaulted exposures, equity with its phase-in, subordinated debt, high risk items, other assets and the currency mismatch multiplier.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">CRM</h4><p style="margin:0; color:var(--text-muted);">Financial collateral under the simple or comprehensive method, and guarantees.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">SUPPORT_FACTORS</h4><p style="margin:0; color:var(--text-muted);">The current SME and infrastructure support factors, their removal under Basel 3.1, and the Pillar 2A lending adjustment that replaces them.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">RESULTS and RWA_SUMMARY</h4><p style="margin:0; color:var(--text-muted);">Final RWA per exposure, and RWA by exposure class, portfolio and treatment under each regime.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">BRIDGE</h4><p style="margin:0; color:var(--text-muted);">The Day-1 movement in eleven steps, from the current regime to Basel 3.1, closing to zero.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">CAPITAL_IMPACT</h4><p style="margin:0; color:var(--text-muted);">CET1, Tier 1 and total capital ratios under each regime, the change in basis points, headroom and the Pillar 2A offset.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">TRANSITIONALS</h4><p style="margin:0; color:var(--text-muted);">The equity phase-in and the output floor path from 2027 to 2030.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">SENSITIVITY</h4><p style="margin:0; color:var(--text-muted);">Property price shocks and LTV migration repriced loan by loan.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">TESTS</h4><p style="margin:0; color:var(--text-muted);">42 tests, including the PRA's SS10/13 worked examples reproduced to the pound.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">OUTPUTS</h4><p style="margin:0; color:var(--text-muted);">One-page summary for the board with two charts.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">CHECKS</h4><p style="margin:0; color:var(--text-muted);">36 integrity checks.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">NOTES</h4><p style="margin:0; color:var(--text-muted);">Method tab by tab, the rule references, the 13 unconfirmed points and how each is handled, and how to use the model with a larger book.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFFERENTIATORS -->
+  <section class="section">
+    <div class="container" style="max-width:900px;">
+      <h2>What makes it different</h2>
+      <div style="display:grid; gap:1.5rem; margin-top:2rem;">
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">Both regimes on the same book</h3><p style="margin:0; line-height:1.7;">The current CRR and Basel 3.1 are calculated side by side for every exposure, so the Day-1 number is a like-for-like comparison and not two separate exercises.</p></div>
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">Every parameter traceable to the rule</h3><p style="margin:0; line-height:1.7;">No risk weight is typed into a formula. Each one sits on RULES with its article reference in PS1/26 or the UK CRR, so a reviewer can check the model against the text.</p></div>
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">A bridge that closes</h3><p style="margin:0; line-height:1.7;">The movement in RWA is split into conversion factors, risk weights by class, defaulted and other items, currency mismatch, credit risk mitigation and the support factors, with no balancing figure.</p></div>
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">Checked against the PRA's own examples</h3><p style="margin:0; line-height:1.7;">The four worked examples in the PRA's July 2026 supervisory statement on residential mortgages are reproduced on TESTS, alongside tests at every LTV band edge.</p></div>
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">Honest about the open points</h3><p style="margin:0; line-height:1.7;">Where the PRA text does not settle a point, for example the current treatment of UK commercial property, the model uses a labelled switch with a default and says so in NOTES.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPEC + CTA -->
+  <section class="section" style="background:var(--bg-alt, #0f1117);">
+    <div class="container" style="max-width:760px; text-align:center;">
+      <h2>Specifications</h2>
+      <p style="font-size:1.05rem; line-height:1.7; margin:1.5rem 0;">Excel (.xlsx) &middot; 26 tabs &middot; 1,000 exposures &middot; 322 rule parameters &middot; 42 tests &middot; 36 integrity checks &middot; no macros &middot; instant download</p>
+      <p style="margin-top:2rem;">
+        <a href="https://sfsmodels.lemonsqueezy.com/checkout/buy/f6be6494-ac25-4672-b12b-232d533e53ab" target="_blank" rel="noopener" class="btn btn-primary btn-lg ls-buy-btn" data-model-id="basel31-sa">Buy Now - &pound;699</a>
+        &nbsp;&nbsp;
+        <a href="https://sfsmodels.lemonsqueezy.com/checkout/buy/b81d0d84-cf85-4225-abb6-5329857ad753" target="_blank" rel="noopener" class="btn btn-secondary btn-lg ls-free-btn" data-model-id="basel31-sa">Download the Free Sample</a>
+      </p>
+      <p style="color:var(--text-muted); font-size:0.9rem; margin-top:1rem;">The free sample shows every tab with real results &middot; one-time purchase, no subscription &middot; secure checkout via Lemon Squeezy &middot; prices exclude VAT, added at checkout where applicable</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container" style="max-width:760px;">
+      <h2>Frequently asked questions</h2>
+      <div style="display:grid; gap:1.5rem; margin-top:2rem;">
+        <div><h4 style="margin:0 0 0.5rem;">Which rules does it implement?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">The UK CRR standardised approach as in force to 31 December 2026, and the PRA's final Basel 3.1 rules in PS1/26, in force from 1 January 2027. Every parameter is on RULES with its reference.</p></div>
+        <div><h4 style="margin:0 0 0.5rem;">Does it cover operational, market and CVA risk?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">No. It covers credit risk under the standardised approach. Non-credit RWA is a single input under each regime so the capital ratios are complete.</p></div>
+        <div><h4 style="margin:0 0 0.5rem;">What if my book has more than 1,000 exposures?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">Enter groups of loans with the same product, treatment and attributes as one row each. NOTES explains when that is exact and when it is an approximation, and how to cut the groups at the LTV thresholds to keep it exact.</p></div>
+        <div><h4 style="margin:0 0 0.5rem;">Does it work for an SDDT?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">Yes. SDDTs use the Basel 3.1 standardised approach without the due diligence uplift; a switch on INPUTS handles that.</p></div>
+        <div><h4 style="margin:0 0 0.5rem;">Can I see it before I buy?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">Yes. The free sample shows every tab with real results on the demo book, values only, plus the residential real estate tab with live formulas.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED -->
+  <section class="section" style="background:var(--bg-alt, #0f1117);">
+    <div class="container" style="max-width:760px;">
+      <h2>Related</h2>
+      <ul style="list-style:none; padding:0; margin-top:1.5rem; display:grid; gap:0.75rem;">
+        <li><a href="/sddt-regime-decision-model-excel.html" style="color:#C9A84C;">&rarr; SDDT Regime Decision Model</a></li>
+        <li><a href="/basel-iv-rwa-model-excel.html" style="color:#C9A84C;">&rarr; Basel IV RWA Calculator</a></li>
+        <li><a href="/icaap-model-excel.html" style="color:#C9A84C;">&rarr; ICAAP Model</a></li>
+        <li><a href="/models.html" style="color:#C9A84C;">&rarr; Full Model Catalogue</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section">
+    <div class="container" style="max-width:760px;">
+      <h2>About SFS Models</h2>
+      <p>SFS Models builds institutional-grade Excel financial models for banking and finance professionals, built by a banking practitioner. Open formulas, no VBA, every number traceable to an input, and a CHECKS tab in every workbook.</p>
+      <p style="margin-top:1rem;"><a href="/models.html" class="btn btn-secondary">Browse the full catalogue</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">SFS Models</a>
+        <p>Institutional-grade financial models for banks, fintechs, and advisory firms. Pre-built or custom.</p>
+          <!-- SFS-LINKEDIN --><p class="footer-follow" style="margin-top:0.75rem;"><a href="https://www.linkedin.com/company/sfs-models/" target="_blank" rel="noopener" style="color:#C9A84C;">Follow SFS Models on LinkedIn &rarr;</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Models</h4>
+        <ul>
+          <li><a href="models.html#banking-lending">Banking &amp; Lending</a></li>
+          <li><a href="models.html#treasury-capital-markets">Treasury</a></li>
+          <li><a href="models.html#risk-regulatory">Risk &amp; Regulatory</a></li>
+          <li><a href="models.html#valuation-corporate-finance">Valuation</a></li>
+          <li><a href="models.html#fpa-management-reporting">FP&amp;A</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="about.html#methodology">Methodology</a></li>
+          <li><a href="pricing.html#faq">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 SFS Models. All rights reserved.</span>
+      <span><a href="terms.html">Terms &amp; Conditions</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; London, UK &middot; sfsmodels362@gmail.com</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/scripts.js"></script>
+</body>
+</html>
