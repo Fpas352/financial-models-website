@@ -94,5 +94,17 @@
     "model_name": "IFRS 9 ECL Model: Loan-Level Edition",
     "model_url": "ifrs9-loan-level-ecl-model-excel.html",
     "pdf": "/research/notes/which-assumptions-move-the-answer.pdf"
+  },
+  {
+    "slug": "icaap-capital-plan-stress",
+    "no": 9,
+    "topic": "Capital planning",
+    "date_label": "December 2026",
+    "title": "The ICAAP capital plan: requirement stack, MDA trigger and a stress that accumulates",
+    "dek": "Setting out what a UK bank plans against, rolling CET1 forward for twenty quarters, and taking three stress scenarios through to their low point",
+    "summary": "The UK requirement stack and MDA trigger for a demo bank, a 20-quarter CET1 plan, and three stress scenarios whose losses build up to a trough: the severe case bottoms at a 6.38% CET1 ratio in year four.",
+    "model_name": "ICAAP Model",
+    "model_url": "icaap-model-excel.html",
+    "pdf": "/research/notes/icaap-capital-plan-stress.pdf"
   }
 ]

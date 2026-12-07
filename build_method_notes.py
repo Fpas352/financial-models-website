@@ -140,7 +140,7 @@ def tornado_svg(rows, vmin, vmax, width=640, bar_h=20, gap=12, label_w=210, step
     return "".join(out)
 
 
-def waterfall_svg(steps, ymin, ymax, hurdle=None, width=640, height=290):
+def waterfall_svg(steps, ymin, ymax, hurdle=None, width=640, height=290, neg_below=False):
     """steps = [(label, value, kind)] kind in start|delta|end. Values in % points."""
     L, R, T, B = 44, 12, 14, 52
     pw, ph = width - L - R, height - T - B
@@ -154,11 +154,12 @@ def waterfall_svg(steps, ymin, ymax, hurdle=None, width=640, height=290):
         out.append(f'<line x1="{L}" x2="{width - R}" y1="{y(k):.1f}" y2="{y(k):.1f}" stroke="{LIGHT}"/>')
         out.append(f'<text x="{L - 7}" y="{y(k) + 4:.1f}" text-anchor="end" fill="{GREY}">{k}%</text>')
     out.append(f'<line x1="{L}" x2="{width - R}" y1="{y(ymin):.1f}" y2="{y(ymin):.1f}" stroke="#555"/>')
-    if hurdle is not None:
-        out.append(f'<line x1="{L}" x2="{width - R}" y1="{y(hurdle):.1f}" y2="{y(hurdle):.1f}" '
+    hurdles = [] if hurdle is None else (hurdle if isinstance(hurdle, list) else [(hurdle, f"Stress hurdle {hurdle:.1f}%", 4.5, 14)])
+    for hv, hlab, hpos, *hdy in hurdles:
+        out.append(f'<line x1="{L}" x2="{width - R}" y1="{y(hv):.1f}" y2="{y(hv):.1f}" '
                    f'stroke="#333" stroke-width="1" stroke-dasharray="4 3"/>')
-        out.append(f'<text x="{L + slot * 4.5:.1f}" y="{y(hurdle) + 14:.1f}" text-anchor="middle" fill="#333">'
-                   f'Stress hurdle {hurdle:.1f}%</text>')
+        out.append(f'<text x="{L + slot * hpos:.1f}" y="{y(hv) + (hdy[0] if hdy else -5):.1f}" text-anchor="middle" fill="#333">'
+                   f'{hlab}</text>')
     run = 0.0
     for i, (lab, v, kind) in enumerate(steps):
         cx = L + slot * i + (slot - bw) / 2
@@ -171,7 +172,8 @@ def waterfall_svg(steps, ymin, ymax, hurdle=None, width=640, height=290):
             run += v
             txt = "0.00" if v == 0 else f"{v:+.2f}".replace("-", "\u2212")
         out.append(f'<rect x="{cx:.1f}" y="{y(top):.1f}" width="{bw:.1f}" height="{max(1, y(bot) - y(top)):.1f}" fill="{col}"/>')
-        out.append(f'<text x="{cx + bw / 2:.1f}" y="{y(top) - 5:.1f}" text-anchor="middle" fill="#222">{txt}</text>')
+        ty = y(bot) + 14 if (neg_below and kind == "delta" and v < 0) else y(top) - 5
+        out.append(f'<text x="{cx + bw / 2:.1f}" y="{ty:.1f}" text-anchor="middle" fill="#222">{txt}</text>')
         for j, part in enumerate(lab.split("|")):
             out.append(f'<text x="{cx + bw / 2:.1f}" y="{height - B + 17 + j * 14}" text-anchor="middle" fill="{GREY}">{part}</text>')
     out.append("</svg>")
@@ -1179,7 +1181,190 @@ the result.</li>
 </ol>
 """)
 
-NOTES = [NOTE1, NOTE2, NOTE3, NOTE4, NOTE5, NOTE6, NOTE7, NOTE8]
+# ── NOTE 9: ICAAP capital plan ───────────────────────────────────────────────
+_q = [f"{y}" if i % 4 == 0 else "" for i, y in enumerate(y for y in range(2025, 2030) for _ in range(4))]
+n9_line = line_svg([
+    ("Base plan", [12.88, 12.90, 12.93, 12.95, 12.97, 12.99, 13.01, 13.02, 13.03, 13.04, 13.05, 13.05, 13.05, 13.05,
+                   13.05, 13.05, 13.04, 13.03, 13.02, 13.01], NAVY, False),
+    ("Mild", [12.20, 12.16, 12.12, 12.07, 12.04, 12.01, 11.98, 11.95, 11.93, 11.91, 11.88, 11.86, 11.85, 11.83, 11.82,
+              11.80, 11.80, 11.80, 11.79, 11.78], MID, False),
+    ("Moderate", [11.00, 10.83, 10.66, 10.49, 10.37, 10.25, 10.12, 10.00, 9.92, 9.84, 9.76, 9.68, 9.64, 9.60, 9.57,
+                  9.53, 9.54, 9.54, 9.55, 9.55], GREY, False),
+    ("Severe", [9.51, 9.14, 8.78, 8.41, 8.14, 7.88, 7.61, 7.34, 7.18, 7.01, 6.84, 6.67, 6.60, 6.52, 6.45, 6.38, 6.40,
+                6.42, 6.44, 6.45], NEG, False),
+], _q, 14, yticks=7, hlines=[(10.41, "MDA trigger 10.41%"), (5.125, "AT1 trigger 5.125%", "left")])
+n9_wf = waterfall_svg([("Base plan|Q4 2028", 13.05, "start"), ("RWA|uplift", -3.01, "delta"),
+                       ("Credit|losses", -2.43, "delta"), ("Market|losses", -0.19, "delta"),
+                       ("Income|shortfall", -0.20, "delta"), ("Op, pension|and conduct", -0.83, "delta"),
+                       ("Severe|trough", 6.38, "end")], 0, 14,
+                      hurdle=[(10.41, "MDA trigger 10.41%", 5.0), (5.125, "AT1 trigger 5.125%", 3.0)], neg_below=True)
+
+NOTE9 = dict(
+    slug="icaap-capital-plan-stress", no=9, topic="Capital planning", date_label="December 2026",
+    title="The ICAAP capital plan: requirement stack, MDA trigger and a stress that accumulates",
+    dek="Setting out what a UK bank plans against, rolling CET1 forward for twenty quarters, and taking three stress "
+        "scenarios through to their low point",
+    model_name="ICAAP Model", model_url="icaap-model-excel.html",
+    summary="The UK requirement stack and MDA trigger for a demo bank, a 20-quarter CET1 plan, and three stress scenarios "
+            "whose losses build up to a trough: the severe case bottoms at a 6.38% CET1 ratio in year four.",
+    abstract="An ICAAP capital plan has to show how much capital the bank needs and whether it holds enough over the "
+             "planning horizon, in the base case and under stress. This note works through both for the demo bank in the "
+             "ICAAP Model. The requirement stack puts the maximum distributable amount (MDA) trigger at 10.41% of "
+             "risk-weighted assets, against a starting CET1 ratio of 12.88%, and the base plan holds the ratio close to "
+             "13% for five years while paying out 40% of profit. Stress losses are entered as totals for the stress, "
+             "released over five years and accumulated, so that each scenario reaches a low point. The severe scenario "
+             "bottoms at 6.38% in the fourth year, 1.26 percentage points above the 5.125% AT1 trigger. The 30% rise in "
+             "risk-weighted assets accounts for 3.01 points of the 6.67-point fall from the base plan.",
+    model_para="The ICAAP Model holds the requirement stack (PILLAR2 and BUFFERS tabs), the 20-quarter capital plan "
+               "(CAPITAL_ADEQUACY and ICAAP_CAPITAL_PLAN) and the three stress scenarios (STRESS_TESTING), with the loss "
+               "phasing on the INPUTS tab and 116 integrity checks, including the cumulative-loss and bridge checks "
+               "described here.",
+    refs=["Prudential Regulation Authority, Supervisory Statement SS31/15, <i>The Internal Capital Adequacy Assessment "
+          "Process (ICAAP) and the Supervisory Review and Evaluation Process (SREP)</i>.",
+          "Prudential Regulation Authority, Statement of Policy, <i>The PRA's methodologies for setting Pillar 2 capital</i>.",
+          "PRA Rulebook, Capital Buffers Part (combined buffer and restrictions on distributions).",
+          "Bank of England, <i>Stress testing the UK banking system</i>, annual cyclical scenario guidance and results."],
+    body=f"""
+<h2><span class="n">1</span>Introduction</h2>
+<p>The ICAAP asks a bank to show the supervisor two things. The first is how much capital it needs: the regulatory minimum, the
+add-ons for risks that the minimum does not capture, and the buffers that sit on top. The second is whether it holds enough of it
+over the planning horizon, both on its plan and under stress. A capital plan that answers both has three parts: a requirement stack,
+a base projection of capital and risk-weighted assets, and a set of stress scenarios carried through to the same ratios. This note
+takes each in turn for the demo bank in the ICAAP Model, over 20 quarters from the first quarter of 2025.</p>
+
+<h2><span class="n">2</span>The requirement stack</h2>
+<p>Table 1 sets out the stack as a percentage of risk-weighted assets and in pounds at the start of the plan, when risk-weighted
+assets are £93.4bn. Pillar 1 is 8%, of which at least 4.5% must be CET1. Pillar 2A, set by the supervisor for risks such as credit
+concentration, interest rate risk in the banking book and pension obligations, is 2.5% in the demo, and at least 56.25% of it must
+be met with CET1. The combined buffer is held entirely in CET1: a 2.5% conservation buffer, a 1% countercyclical buffer and a 1%
+O-SII buffer in the demo. The PRA buffer (Pillar 2B) sits above the combined buffer.</p>
+<div class="cap">Table 1 <span>Requirement stack at the start of the plan</span></div>
+<table>
+<tr><th>Component</th><th>% of RWA</th><th>£m</th><th>Of which CET1</th></tr>
+<tr><td>Pillar 1</td><td>8.00%</td><td>7,468</td><td>4.50%</td></tr>
+<tr><td>Pillar 2A</td><td>2.50%</td><td>2,334</td><td>1.41%</td></tr>
+<tr><td>Conservation buffer</td><td>2.50%</td><td>2,334</td><td>2.50%</td></tr>
+<tr><td>Countercyclical buffer</td><td>1.00%</td><td>934</td><td>1.00%</td></tr>
+<tr><td>O-SII buffer</td><td>1.00%</td><td>934</td><td>1.00%</td></tr>
+<tr><td>PRA buffer (Pillar 2B)</td><td>1.00%</td><td>934</td><td>1.00%</td></tr>
+<tr class="tot"><td>Total requirement</td><td>16.00%</td><td>14,936</td><td>11.41%</td></tr>
+</table>
+<p class="src">Risk-weighted assets £93,350m. Total capital available £17,108m, a surplus of £2,172m over the full stack. Amounts
+may not sum because of rounding. The CET1
+column shows the minimum share of each component that must be met with CET1. Source: PILLAR2 and BUFFERS tabs.</p>
+<p>The MDA trigger is the CET1 ratio below which distributions are restricted. It is the CET1 needed for Pillar 1 and Pillar 2A plus
+the combined buffer:</p>
+<p class="eq">MDA trigger = 4.5% + 56.25% × 2.5% + 4.5% = 10.41%</p>
+<p>The PRA buffer is not part of the trigger. A bank that uses it does not face automatic restrictions, although the supervisor will
+expect to discuss a plan to restore it. At the start of the plan the demo bank's CET1 ratio of 12.88% is 247 basis points, or £2,306m,
+above the MDA trigger. That margin is the figure the rest of the plan is tested against.</p>
+
+<h2><span class="n">3</span>The base plan</h2>
+<p>CET1 is rolled forward each quarter from the prior quarter's closing balance:</p>
+<p class="eq">CET1<sub>t</sub> = CET1<sub>t−1</sub> + profit − dividends − buybacks − AT1 coupons + change in OCI − change in deductions</p>
+<p>The demo bank earns £1,200m a year, pays out 40% as dividends, buys back £200m of shares a year and pays coupons on an AT1 stack that
+grows from £2.1bn to £3.3bn, so the coupon rises from £136m in the first year to £201m in the fifth. Risk-weighted assets grow by
+14.5% over the plan. Table 2 shows the result at each year end.</p>
+<div class="cap">Table 2 <span>Base plan at each year end</span></div>
+<table>
+<tr><th></th><th>Start</th><th>2025</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th></tr>
+<tr><td>CET1 capital (£m)</td><td>12,020</td><td>12,349</td><td>12,769</td><td>13,168</td><td>13,547</td><td>13,907</td></tr>
+<tr><td>Risk-weighted assets (£m)</td><td>93,350</td><td>95,335</td><td>98,068</td><td>100,904</td><td>103,848</td><td>106,905</td></tr>
+<tr><td>CET1 ratio</td><td>12.88%</td><td>12.95%</td><td>13.02%</td><td>13.05%</td><td>13.05%</td><td>13.01%</td></tr>
+<tr><td>Headroom to MDA (bps)</td><td>247</td><td>255</td><td>261</td><td>264</td><td>264</td><td>260</td></tr>
+</table>
+<p class="src">Year-end figures are for the fourth quarter. Source: CAPITAL_ADEQUACY and BUFFERS tabs.</p>
+<p>Retained capital grows roughly in line with risk-weighted assets, so the ratio stays between 12.88% and 13.05% throughout. The
+plan's main mechanical risk sits in the year-end treatment of profit. Where the model accumulates profit for the year to date and then
+resets it, the year's profit has to move into retained earnings at the same point; a roll-forward that resets without the transfer
+loses a year's profit every fourth quarter. A check that the plan's closing CET1 equals the capital tab's balance catches this.
+Because the error compounds, a check at the end of the horizon is enough to reveal it; the ICAAP Model checks the first and last
+quarters.</p>
+
+<h2><span class="n">4</span>Stress losses that accumulate</h2>
+<p>Each scenario is specified by the inputs in Table 3. Every loss is a total for the whole stress: the credit loss rate is a
+percentage of exposure, the market loss a percentage of the trading book's capital requirement, the income shortfall a percentage of
+one year's base profit, and the operational, pension and conduct losses amounts in pounds. Risk-weighted assets rise by a fixed
+percentage from the first quarter.</p>
+<div class="cap">Table 3 <span>Stress scenario inputs</span></div>
+<table>
+<tr><th>Input</th><th>Mild</th><th>Moderate</th><th>Severe</th></tr>
+<tr><td>Credit losses, % of exposure</td><td>0.5%</td><td>1.5%</td><td>3.5%</td></tr>
+<tr><td>Market losses, % of trading book capital</td><td>3%</td><td>8%</td><td>15%</td></tr>
+<tr><td>Income shortfall, % of a year's base profit</td><td>5%</td><td>15%</td><td>30%</td></tr>
+<tr><td>Rise in risk-weighted assets</td><td>5%</td><td>15%</td><td>30%</td></tr>
+<tr><td>Operational risk loss (£m)</td><td>50</td><td>150</td><td>400</td></tr>
+<tr><td>Pension deficit increase (£m)</td><td>100</td><td>300</td><td>600</td></tr>
+<tr><td>Conduct loss (£m)</td><td>0</td><td>200</td><td>500</td></tr>
+</table>
+<p class="src">Exposure £119.0bn at the start of the plan; trading book capital requirement £2.25bn. Source: INPUTS tab.</p>
+<p>The totals are released over the horizon by a phasing profile: 40% in the first year, 30% in the second, 20% in the third, 10% in
+the fourth and none in the fifth, spread evenly across the quarters of each year. The loss in quarter <i>q</i> of year <i>y</i> is
+therefore the total multiplied by the year's share and divided by four. Losses are relieved at the 25% tax rate, and stressed CET1 is
+the base plan's CET1 less all net losses to date:</p>
+<p class="eq">Stressed CET1<sub>q</sub> = base CET1<sub>q</sub> − Σ<sub>s ≤ q</sub> (loss<sub>s</sub> − tax relief<sub>s</sub>)</p>
+<p>The summation is the part that matters. A model that deducts each quarter's loss from that quarter's base capital, without carrying
+forward the losses of earlier quarters, never accumulates the stress: its stressed ratio sits a constant distance below the base plan,
+and it shows no low point. Applying an annual loss rate in every quarter of a five-year horizon errs the other way, charging five years
+of peak losses. Specifying a total and a phasing profile avoids both, and the profile itself becomes a stated assumption that a
+reviewer can challenge.</p>
+<div class="fig"><div class="cap">Figure 1 <span>CET1 ratio, base plan and three stress scenarios, by quarter</span></div>{n9_line}
+<p class="src">Source: DASHBOARD and STRESS_TESTING tabs.</p></div>
+<div class="cap">Table 4 <span>Stress results</span></div>
+<table>
+<tr><th></th><th>Mild</th><th>Moderate</th><th>Severe</th></tr>
+<tr><td>Cumulative losses before tax (£m)</td><td>905</td><td>2,892</td><td>6,587</td></tr>
+<tr><td>Cumulative losses after tax relief (£m)</td><td>679</td><td>2,169</td><td>4,940</td></tr>
+<tr><td>Lowest CET1 ratio</td><td>11.78%</td><td>9.53%</td><td>6.38%</td></tr>
+<tr><td>Quarter of the low point</td><td>Q4 2029</td><td>Q4 2028</td><td>Q4 2028</td></tr>
+<tr><td>Quarters below the MDA trigger</td><td>0 of 20</td><td>16 of 20</td><td>20 of 20</td></tr>
+<tr><td>Margin over the AT1 trigger at the low point</td><td>6.65pp</td><td>4.40pp</td><td>1.26pp</td></tr>
+</table>
+<p class="src">All losses are recognised by the end of the fourth year, so cumulative losses at the low point equal those over the whole
+horizon. Source: STRESS_TESTING tab.</p>
+<p>The mild scenario stays above the MDA trigger throughout. The moderate scenario crosses it in the first quarter of 2026 and stays
+below it, so distributions would be restricted for four years. The severe scenario is below the trigger from the first quarter and
+reaches its low point at the end of 2028, when the last losses are recognised. After that the ratio recovers slowly as base profits
+continue to accrue.</p>
+
+<h2><span class="n">5</span>What drives the low point</h2>
+<p>Figure 2 breaks down the fall in the severe scenario at its low point, measured against the base plan in the same quarter.</p>
+<div class="fig"><div class="cap">Figure 2 <span>Severe scenario: CET1 ratio bridge at the low point, percentage points</span></div>{n9_wf}
+<p class="src">Losses are shown after tax relief and divided by stressed risk-weighted assets of £135.0bn. Components may not sum
+exactly because of rounding. Source: DASHBOARD and STRESS_TESTING tabs.</p></div>
+<p>The rise in risk-weighted assets alone takes the ratio from 13.05% to 10.04%, below the MDA trigger before any loss is charged.
+This is why the severe scenario is below the trigger from the first quarter, and it is the largest single item in the bridge. The model
+applies the rise in full from the start. In practice risk-weighted assets build up as ratings migrate, which Method Note 3 models
+directly, so a flat uplift brings the effect forward and makes the early quarters look worse than they would be.</p>
+<p>Credit losses are the largest loss item at 2.43 points. The operational, pension and conduct losses together cost 0.83 points,
+more than the market losses and the income shortfall combined.</p>
+<p>Two further assumptions deserve attention. The first is tax relief. Relief at 25% assumes the losses can be set against taxable
+profit. In the severe scenario net losses of £4.9bn to the low point compare with base profits of £4.8bn over the same four years, so
+the assumption only just holds; a larger stress would create a deferred tax asset, which is deducted from CET1, and relief should then
+be removed. The second is distributions. Stressed CET1 starts from the base plan, which goes on paying dividends and buybacks. Once a
+scenario is below the MDA trigger those payments would be restricted, so holding them at the plan level overstates the fall in the
+moderate and severe scenarios.</p>
+
+<h2><span class="n">6</span>A simple reverse stress</h2>
+<p>Because the losses enter linearly, the scale of loss that reaches a given threshold follows directly. Holding the rise in
+risk-weighted assets fixed, the severe scenario's losses would have to be about 1.34 times as large to take the ratio to the 5.125%
+AT1 trigger at the low point. For the moderate scenario, about 52% of its losses are enough to reach the MDA trigger. The severe
+scenario cannot stay above the MDA trigger at any level of loss, because its rise in risk-weighted assets alone breaches it. These
+multiples are first-order: a larger stress would also move the low point and, through the tax effect described above, the after-tax
+loss.</p>
+
+<h2><span class="n">7</span>Using the plan</h2>
+<ol>
+<li>State the requirement stack and the MDA trigger first, with the CET1 share of Pillar 2A shown explicitly, so that every later
+ratio has a reference point.</li>
+<li>Check that the plan's CET1 ties to the capital calculation, and look in particular at each year end.</li>
+<li>Enter stress losses as totals with a stated phasing profile, accumulate them, and report the low point and its quarter.</li>
+<li>Show the bridge to the low point, separating the rise in risk-weighted assets from losses, and state the tax and distribution
+assumptions alongside it.</li>
+</ol>
+""")
+
+NOTES = [NOTE1, NOTE2, NOTE3, NOTE4, NOTE5, NOTE6, NOTE7, NOTE8, NOTE9]
 
 
 def render(note):
