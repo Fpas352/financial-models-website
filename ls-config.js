@@ -294,6 +294,12 @@ const LS_PRODUCTS = {
     buyUrl: "https://sfsmodels.lemonsqueezy.com/checkout/buy/ae56cbd0-da6c-4434-982d-674618c9f359",
     checkoutEmbed: true,
   },
+  "icaap-ilaap-toolkit": {
+    name: "ICAAP & ILAAP Toolkit (6 models)",
+    price: "£1,499",
+    buyUrl: "https://sfsmodels.lemonsqueezy.com/checkout/buy/1283ea8e-828f-4197-a941-be6dd1f100b0",
+    checkoutEmbed: true,
+  },
 
   "nim-budget-tracking": {
     name: "NIM Budget Tracking Model",
