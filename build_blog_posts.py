@@ -1639,6 +1639,101 @@ Survival_horizon = first day t where HQLA_buffer(t) ≤ 0</code></pre>
 </ul>
 """,
     },
+    {
+        "slug": 'lcr-calculation-worked-example',
+        "title": 'How to calculate the LCR: a worked example in Excel',
+        "h1": 'How to calculate the LCR: a worked example in Excel',
+        "keyword": 'lcr calculation example',
+        "meta_desc": 'A worked Liquidity Coverage Ratio calculation for a small UK bank: HQLA haircuts and caps, deposit run-off rates, the 75% inflow cap and the ratio, laid out the way you would build it in Excel.',
+        "published": '2026-12-07',
+        "summary": 'A worked LCR for a small UK bank, line by line: the HQLA stock after haircuts and caps, outflows by deposit type, capped inflows, and what actually moves the ratio.',
+        "product_link": '/lcr-model-excel.html',
+        "product_name": 'LCR Model',
+        "related": [('ILAAP Model', '/ilaap-model-excel.html'), ('Liquidity Survival Horizon Model', '/liquidity-survival-horizon-model-excel.html')],
+        "body": """<p>The Liquidity Coverage Ratio asks one question: if the bank lost funding at stressed rates for 30 days, could it meet the outflows from assets it could sell or pledge without loss? The ratio is the stock of high-quality liquid assets divided by net cash outflows over the next 30 calendar days, and it must be at least 100%. In the UK the rules sit in the Liquidity Coverage Ratio (CRR) Part of the PRA Rulebook, which carries over the onshored Delegated Regulation (EU) 2015/61.</p>
+
+<p>The formula is short. The work is in the three schedules behind it: the liquid asset stock, the outflows and the inflows. Below is a complete calculation for an illustrative small UK bank. The balances are invented for the example; the haircuts, run-off rates and caps are the standard ones, and a real return will have more lines and some firm-specific treatments.</p>
+
+<h2>Step 1: the HQLA stock</h2>
+
+<p>Liquid assets fall into three levels, each with a haircut applied to market value.</p>
+
+<table>
+<tr><th>Asset</th><th>Level</th><th>Market value (£m)</th><th>Haircut</th><th>Weighted (£m)</th></tr>
+<tr><td>Central bank reserves</td><td>1</td><td>400.0</td><td>0%</td><td>400.0</td></tr>
+<tr><td>UK gilts</td><td>1</td><td>300.0</td><td>0%</td><td>300.0</td></tr>
+<tr><td>Supranational and agency bonds (20% risk weight)</td><td>2A</td><td>150.0</td><td>15%</td><td>127.5</td></tr>
+<tr><td>High-quality RMBS</td><td>2B</td><td>60.0</td><td>25%</td><td>45.0</td></tr>
+<tr><td><strong>Total HQLA</strong></td><td></td><td></td><td></td><td><strong>872.5</strong></td></tr>
+</table>
+
+<p>Two composition caps then apply. Level 2 assets can make up no more than 40% of the stock, and Level 2B no more than 15%. Expressed against Level 1, that means total Level 2 is capped at two-thirds of Level 1, and Level 2B at 15/85 of Level 1 plus Level 2A. Here Level 1 is 700.0, so Level 2 can be up to 466.7 and is 172.5; Level 2B can be up to 146.0 and is 45.0. Neither cap binds, so the stock is 872.5.</p>
+
+<p>In Excel, keep the caps as their own rows rather than burying them in a MIN() inside the total. When a cap does bind, someone will ask why the stock is lower than the sum of the assets, and the answer should be visible on the sheet. The full rules also measure the caps after unwinding short-term secured funding and collateral swaps; a bank with a repo book needs that adjustment, which this example leaves out.</p>
+
+<h2>Step 2: outflows</h2>
+
+<p>Each funding source is multiplied by a run-off rate that reflects how likely it is to leave in a stress.</p>
+
+<table>
+<tr><th>Source</th><th>Balance (£m)</th><th>Run-off</th><th>Outflow (£m)</th></tr>
+<tr><td>Retail deposits, stable (insured, established relationship)</td><td>2,000.0</td><td>5%</td><td>100.0</td></tr>
+<tr><td>Retail deposits, less stable</td><td>1,200.0</td><td>10%</td><td>120.0</td></tr>
+<tr><td>Operational deposits from corporates</td><td>300.0</td><td>25%</td><td>75.0</td></tr>
+<tr><td>Non-operational deposits from corporates</td><td>400.0</td><td>40%</td><td>160.0</td></tr>
+<tr><td>Unsecured funding from financial customers</td><td>150.0</td><td>100%</td><td>150.0</td></tr>
+<tr><td>Undrawn committed facilities to retail customers</td><td>200.0</td><td>5%</td><td>10.0</td></tr>
+<tr><td><strong>Total outflows</strong></td><td></td><td></td><td><strong>615.0</strong></td></tr>
+</table>
+
+<p>The classification is where most LCR errors come from, not the arithmetic. Whether a deposit counts as stable depends on deposit insurance coverage and the depth of the relationship; whether a corporate deposit is operational depends on documented clearing, custody or cash management services. Some retail deposits attract higher rates than 10%, for example large balances or rate-sensitive internet accounts. Keep the classification rule next to each line so a reviewer can test it.</p>
+
+<h2>Step 3: inflows and the 75% cap</h2>
+
+<table>
+<tr><th>Source</th><th>Contractual amount (£m)</th><th>Inflow rate</th><th>Inflow (£m)</th></tr>
+<tr><td>Performing loan repayments due within 30 days, non-financial customers</td><td>80.0</td><td>50%</td><td>40.0</td></tr>
+<tr><td>Deposits held at other banks, maturing within 30 days</td><td>60.0</td><td>100%</td><td>60.0</td></tr>
+<tr><td><strong>Total inflows</strong></td><td></td><td></td><td><strong>100.0</strong></td></tr>
+</table>
+
+<p>Inflows can offset no more than 75% of outflows, so that every bank holds liquid assets against at least a quarter of its outflows. The cap here is 75% &times; 615.0 = 461.3. Inflows of 100.0 are well inside it. Only contractual, performing inflows count; a bank cannot count inflows from assets it has already included in its HQLA.</p>
+
+<h2>Step 4: the ratio</h2>
+
+<p>Net cash outflows are 615.0 &minus; 100.0 = 515.0. The LCR is 872.5 / 515.0 = <strong>169.4%</strong>.</p>
+
+<p>In Excel the final cells read:</p>
+<pre>Net outflows   = Outflows - MIN(Inflows, 0.75 * Outflows)
+LCR            = IFERROR(HQLA / NetOutflows, 0)
+Surplus (&pound;m)   = HQLA - NetOutflows</pre>
+
+<p>The surplus line matters as much as the ratio. A board understands "we hold £357.5m more liquid assets than a 30-day stress requires" faster than it understands 169%.</p>
+
+<h2>What actually moves the ratio</h2>
+
+<p>Run the example through a few changes and the sensitivities become clear. Moving £100m of corporate deposits from operational to non-operational adds £15m of outflows and takes the ratio to 164.6%. Replacing £150m of stable retail deposits with £150m of wholesale funding from a financial institution adds £142.5m of outflows and takes it to 132.8%. Selling £100m of gilts to fund lending takes the stock to 772.5 and the ratio to 150.0%. The funding mix usually matters more than the size of the liquid asset buffer, which is why treasury and finance should look at the LCR in the plan, not only at month-end.</p>
+
+<h2>Building it so it survives review</h2>
+
+<ul>
+<li>Put every haircut, run-off rate and cap on an inputs sheet with its rule reference beside it. No rates typed into formulas.</li>
+<li>Show the caps and the inflow limit as separate rows with a flag when they bind.</li>
+<li>Reconcile deposit balances in the LCR to the balance sheet, and add a check that the two agree.</li>
+<li>Project the ratio monthly across the plan horizon, since a falling ratio is easier to fix six months out than at the reporting date.</li>
+</ul>
+
+<p>This article explains the general method. It is not regulatory advice, and the figures are illustrative. Each firm should work from the PRA Rulebook text and its own classification decisions.</p>
+
+<p>Our <a href="https://sfsmodels.org/lcr-model-excel.html">LCR Model</a> builds the full calculation on these lines, with the caps, the inflow limit, a monthly projection and a checks tab that ties each balance back to source.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>PRA Rulebook, <a href="https://www.prarulebook.co.uk/pra-rules/liquidity-coverage-ratio-crr" rel="noopener">Liquidity Coverage Ratio (CRR) Part</a></li>
+<li>BCBS, <a href="https://www.bis.org/publ/bcbs238.htm" rel="noopener">Basel III: The Liquidity Coverage Ratio and liquidity risk monitoring tools</a> (January 2013)</li>
+</ul>
+""",
+    },
 ]
 
 
