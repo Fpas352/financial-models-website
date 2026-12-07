@@ -371,7 +371,7 @@
  },
  "complete-ltp": {
   "tabs": 32,
-  "checks": 23,
+  "checks": 28,
   "failing": 0,
   "scenarios": [
    "Base",
@@ -414,7 +414,7 @@
  },
  "icaap": {
   "tabs": 17,
-  "checks": 109,
+  "checks": 116,
   "failing": 0,
   "scenarios": [
    "Base",

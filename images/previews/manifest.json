@@ -1378,7 +1378,7 @@
    "role": "inputs",
    "label": "Lending Inputs",
    "w": 1800,
-   "h": 976
+   "h": 896
   },
   {
    "file": "02_lending-book.webp",
@@ -1386,7 +1386,7 @@
    "role": "engine",
    "label": "Lending Book",
    "w": 1800,
-   "h": 1010
+   "h": 855
   },
   {
    "file": "03_cfo-dashboard-headline-figures.webp",
@@ -1400,7 +1400,7 @@
    "file": "04_cet1-capital-bridge-last-12-months-closi.webp",
    "thumb": "04_cet1-capital-bridge-last-12-months-closi.thumb.webp",
    "role": "chart",
-   "label": "CET1 Capital Bridge \u2014 Last 12 Months\nClosing CET1 highest, at 657",
+   "label": "CET1 Capital Bridge \u2014 Last 12 Months\nClosing CET1 highest, at 640",
    "w": 1620,
    "h": 936
   },
@@ -1410,7 +1410,7 @@
    "role": "checks",
    "label": "Checks",
    "w": 1671,
-   "h": 945
+   "h": 1215
   }
  ],
  "basel-iv-rwa": [
