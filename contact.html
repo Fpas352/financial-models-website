@@ -388,6 +388,7 @@
           <ul>
             <li><a href="about.html">About</a></li>
             <li><a href="about.html#methodology">Methodology</a></li>
+            <li><a href="board-reporting.html">Board Reporting</a></li>
             <li><a href="pricing.html#faq">FAQ</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
@@ -401,5 +402,19 @@
   </footer>
 
   <script src="js/scripts.js"></script>
+<script>
+(function () {
+  var r = new URLSearchParams(location.search).get('report');
+  if (!r || !/^[a-z0-9-]{1,40}$/.test(r)) return;
+  var names = {'monthly-board-pack': 'the monthly board pack', 'rolling-forecast': 'the rolling forecast pack',
+               'long-term-plan': 'the five-year plan pack', 'board-reporting': 'a board or committee pack'};
+  var msg = document.getElementById('contact-message');
+  var type = document.getElementById('contact-type');
+  if (type) type.value = 'custom';
+  if (msg && !msg.value) msg.value = 'I would like ' + (names[r] || 'a board or committee pack') +
+    ' built for my institution. Our reporting area and timing: ';
+})();
+</script>
+
 </body>
 </html>
