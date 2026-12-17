@@ -110,6 +110,7 @@
         <div>
           <h2>Send us a message</h2>
           <p class="contact-subtitle">Fill in the form below and we'll get back to you within one business day.</p>
+          <div id="order-note" class="order-note" hidden>Online checkout is moving to a new provider. Send this form and we'll email you an invoice, then send the model as soon as it's paid. Free samples are sent by email, usually the same working day.</div>
 
           <form id="contactForm" class="form" name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
             <input type="hidden" name="form-name" value="contact">
@@ -402,6 +403,28 @@
   </footer>
 
   <script src="js/scripts.js"></script>
+<script type="module">
+import products from '/ls-config.js';
+(function () {
+  var q = new URLSearchParams(location.search);
+  var key = q.get('order'), kind = q.get('kind');
+  if (!key || !/^[a-z0-9-]{1,40}$/.test(key)) return;
+  var p = products[key];
+  var name = p ? p.name : 'a model';
+  var msg = document.getElementById('contact-message');
+  var type = document.getElementById('contact-type');
+  var note = document.getElementById('order-note');
+  if (note) note.hidden = false;
+  if (kind === 'sample') {
+    if (type) type.value = 'other';
+    if (msg && !msg.value) msg.value = 'Please send me the free sample of the ' + name + '.';
+  } else {
+    if (type) type.value = 'prebuilt';
+    if (msg && !msg.value) msg.value = 'I would like to buy the ' + name + (p && p.price ? ' (' + p.price + ')' : '') +
+      '. Please send an invoice. Invoice name and company: ';
+  }
+})();
+</script>
 <script>
 (function () {
   var r = new URLSearchParams(location.search).get('report');

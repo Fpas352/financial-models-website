@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Opening checkout | SFS Models</title>
+  <title>Opening order form | SFS Models</title>
   <meta name="robots" content="noindex, nofollow">
   <!--
     Click counter for checkout buttons. Free: it uses the Cloudflare Web
@@ -51,6 +51,9 @@
       var tail = window.SFS_GO_SRC ? '/' + window.SFS_GO_SRC : '';
       try { history.replaceState(null, '', '/go/' + kind + '/' + model + tail); } catch (e) {}
     }
+    // Checkout is being moved off Lemon Squeezy (Dec 2026): send the click to
+    // a prefilled order request on the contact form instead.
+    window.SFS_GO_DEST = '/contact.html?order=' + encodeURIComponent(model) + '&kind=' + kind;
   </script>
 <!-- SFS-ANALYTICS -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "7852444a13cc4cc78cdb4162c284e1de"}'></script>
@@ -58,7 +61,7 @@
 </head>
 <body>
   <main>
-    <p>Opening secure checkout&hellip;</p>
+    <p>Opening the order form&hellip;</p>
     <p><a id="go-link" href="/models.html">Continue if nothing happens</a></p>
   </main>
   <script>
@@ -79,14 +82,14 @@
         custom = '?checkout%5Bcustom%5D%5Bsrc%5D=' + src;
         if (tag.test(grp)) custom += '&checkout%5Bcustom%5D%5Bgrp%5D=' + grp;
       }
-      var dest = ok ? 'https://sfsmodels.lemonsqueezy.com/checkout/buy/' + id + custom : '/models.html';
-      document.getElementById('go-link').href = dest;
+      var fallback = '/contact.html?order=unknown&kind=buy';
+      document.getElementById('go-link').href = fallback;
 
       var gone = false;
       function forward() {
         if (gone) return;
         gone = true;
-        location.replace(dest);
+        location.replace(window.SFS_GO_DEST || fallback);
       }
       // Give the beacon a moment after load to report the view, but never hold
       // the visitor for more than two seconds.
