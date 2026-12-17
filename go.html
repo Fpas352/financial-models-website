@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Opening order form | SFS Models</title>
+  <title>Opening checkout | SFS Models</title>
   <meta name="robots" content="noindex, nofollow">
   <!--
     Click counter for checkout buttons. Free: it uses the Cloudflare Web
@@ -53,7 +53,12 @@
     }
     // Checkout is being moved off Lemon Squeezy (Dec 2026): send the click to
     // a prefilled order request on the contact form instead.
-    window.SFS_GO_DEST = '/contact.html?order=' + encodeURIComponent(model) + '&kind=' + kind;
+    // Checkout moved to Payhip (Dec 2026). Unknown ids fall back to the
+    // prefilled order request on the contact form.
+    var p = products[model] || {};
+    var dest = kind === 'buy' ? p.payhipBuy : kind === 'sample' ? p.payhipFree : '';
+    window.SFS_GO_DEST = /^https:\/\/payhip\.com\/b\/[A-Za-z0-9]+$/.test(dest || '') ? dest
+      : '/contact.html?order=' + encodeURIComponent(model) + '&kind=' + kind;
   </script>
 <!-- SFS-ANALYTICS -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "7852444a13cc4cc78cdb4162c284e1de"}'></script>
@@ -61,7 +66,7 @@
 </head>
 <body>
   <main>
-    <p>Opening the order form&hellip;</p>
+    <p>Opening checkout&hellip;</p>
     <p><a id="go-link" href="/models.html">Continue if nothing happens</a></p>
   </main>
   <script>
