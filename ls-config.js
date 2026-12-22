@@ -234,9 +234,9 @@ const LS_PRODUCTS = {
     checkoutEmbed: true,
   },
 
+  // Off sale since 22 Dec 2026 while it is rebuilt. Restore these two lines to relist:
+  // payhipBuy: "https://payhip.com/b/fEGt1", payhipFree: "https://payhip.com/b/lroV4"
   "rolling-forecast": {
-    payhipBuy: "https://payhip.com/b/fEGt1",
-    payhipFree: "https://payhip.com/b/lroV4",
     name: "Rolling Forecast Model",
     price: "£149",
     buyUrl: "https://sfsmodels.lemonsqueezy.com/checkout/buy/5e0df751-64c6-407a-9481-c167c99a9fd7",
