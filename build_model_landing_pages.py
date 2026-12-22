@@ -2996,7 +2996,8 @@ HEAD = """<!DOCTYPE html>
       <ul class="nav-links">
         <li><a href="models.html">Models</a></li>
         <li><a href="previews.html">Preview Models</a></li>
-        <li><a href="free-samples.html">Free Samples</a></li>
+        <li><a href="board-reporting.html">Board Reporting</a></li>
+        <li><a href="ai-guides.html">AI Guides</a></li>
           <li><a href="/research/">Method Notes</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
@@ -3034,6 +3035,7 @@ FOOT = """
         <ul>
           <li><a href="about.html">About</a></li>
           <li><a href="about.html#methodology">Methodology</a></li>
+            <li><a href="board-reporting.html">Board Reporting</a></li>
           <li><a href="pricing.html#faq">FAQ</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
@@ -3054,6 +3056,10 @@ FOOT = """
 from fpa_v6_models import FPA_V6  # noqa: E402
 
 MODELS = [m for m in MODELS if m["id"] not in {x["id"] for x in FPA_V6}] + FPA_V6
+
+from bank_finance_models import BANK_FINANCE  # noqa: E402
+
+MODELS += BANK_FINANCE
 
 GOLD_BORDER = "border-left:3px solid #C9A84C; padding-left:1rem;"
 

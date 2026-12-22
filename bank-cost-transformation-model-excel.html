@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank Cost Transformation Model in Excel | SFS Models</title>
+<meta name="description" content="Cost transformation model in Excel for a bank. Tracks savings, one-off cost, roles and the cost:income ratio over 36 months, in three scenarios.">
+<meta name="keywords" content="cost transformation model excel, cost reduction programme tracker, cost to achieve model, benefits tracker excel, bank cost income ratio model">
+<link rel="canonical" href="https://sfsmodels.org/bank-cost-transformation-model-excel.html">
+
+<!-- Open Graph / social -->
+<meta property="og:type" content="product">
+<meta property="og:title" content="Bank Cost Transformation Model in Excel | SFS Models">
+<meta property="og:description" content="Cost transformation model in Excel for a bank. Tracks savings, one-off cost, roles and the cost:income ratio over 36 months, in three scenarios.">
+<meta property="og:url" content="https://sfsmodels.org/bank-cost-transformation-model-excel.html">
+<meta property="og:site_name" content="SFS Models">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Bank Cost Transformation Model in Excel | SFS Models">
+<meta name="twitter:description" content="Cost transformation model in Excel for a bank. Tracks savings, one-off cost, roles and the cost:income ratio over 36 months, in three scenarios.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": "Bank Cost Transformation Programme",
+  "description": "Cost transformation model in Excel for a bank. Tracks savings, one-off cost, roles and the cost:income ratio over 36 months, in three scenarios.",
+  "brand": {
+    "@type": "Brand",
+    "name": "SFS Models"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "399",
+    "priceCurrency": "GBP",
+    "availability": "https://schema.org/InStock",
+    "url": "https://sfsmodels.org/bank-cost-transformation-model-excel.html",
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "GB",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+    }
+  },
+  "image": "https://sfsmodels.org/images/previews/cost-transformation/03_outputs-headline-figures.webp"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I load a programme that is already running?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Set the last closed month and enter savings, one-off spend and leavers to date. The forecast starts from those figures. The programme must begin in the first month of a financial year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is it different from the Cost Control Model?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cost Control reports one year of departmental cost against budget. This one follows a change programme over three years, initiative by initiative."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does it leave out?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It covers one currency, 36 months, 30 initiatives, 10 departments and 11 cost categories. It does not test for overlap between initiatives, reconcile closed months to the ledger or book restructuring provisions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are there macros?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. There is no VBA and no external data link. Every formula is open."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is in the free sample?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The results page and the integrity checks of this model on its demo bank, plus a list of every tab in the full workbook. The sample holds values. Inputs, calculations and scenarios are in the full model."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23C9A84C'/><text x='16' y='23' font-family='system-ui' font-size='20' font-weight='700' fill='%230A0C10' text-anchor='middle'>S</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<!-- SFS-ANALYTICS -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "7852444a13cc4cc78cdb4162c284e1de"}'></script>
+<!-- /SFS-ANALYTICS -->
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="index.html" class="logo">SFS Models</a>
+      <ul class="nav-links">
+        <li><a href="models.html">Models</a></li>
+        <li><a href="previews.html">Preview Models</a></li>
+        <li><a href="board-reporting.html">Board Reporting</a></li>
+        <li><a href="ai-guides.html">AI Guides</a></li>
+          <li><a href="/research/">Method Notes</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="contact.html" class="btn btn-primary btn-sm">Get a Custom Model</a>
+      </div>
+      <button class="hamburger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content">
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>Bank Cost Transformation Programme</h1>
+      <p>Follows a bank's cost programme from business case to delivered saving, and shows what it does to total cost, headcount and the cost:income ratio over three years.</p>
+      <p style="margin-top:1.5rem;">
+        <a href="https://payhip.com/b/dQ90B" target="_blank" rel="noopener" class="btn btn-primary ls-buy-btn" data-model-id="cost-transformation">Buy Now - &pound;399</a>
+        &nbsp;&nbsp;
+        <a href="https://payhip.com/b/Z814w" target="_blank" rel="noopener" class="btn btn-secondary ls-free-btn" data-model-id="cost-transformation">Download the Free Sample</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- THE PROBLEM -->
+  <section class="section">
+    <div class="container" style="max-width:760px;">
+      <h2>The problem it solves</h2>
+      <p style="line-height:1.7; margin-top:1rem;">A programme tracker adds up what initiative owners expect to save. The cost base often falls by less, because pay, prices, customer volumes and new running costs moved at the same time.</p>
+      <p style="line-height:1.7; margin-top:1rem;">This model starts from base-year cost by department and category and moves it forward as if there were no programme. Savings come off as they are delivered, so the tracker and the cost:income ratio use the same numbers.</p>
+      <h2 style="margin-top:2.5rem;">Who it's for</h2>
+      <p style="line-height:1.7; margin-top:1rem;">Transformation finance leads and heads of FP&amp;A at banks and building societies. Finance directors who report programme savings and the cost:income ratio to the board.</p>
+    </div>
+  </section>
+
+  <!-- WHAT'S IN THE MODEL -->
+  <section class="section" style="background:var(--bg-alt, #0f1117);">
+    <div class="container" style="max-width:900px;">
+      <h2>What's in the model</h2>
+      <p style="color:var(--text-muted); margin-top:0.75rem;">Every workbook opens on a COVER tab with instructions and a linked tab index. Then:</p>
+      <div style="display:grid; gap:1.25rem; margin-top:2rem;">
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">INPUTS</h4><p style="margin:0; color:var(--text-muted);">Scenario, last closed month, inflation, volumes, income, departments, cost categories and stages.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">INITIATIVES</h4><p style="margin:0; color:var(--text-muted);">Up to 30 initiatives with saving, roles, one-off cost, timing, owner and stage.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">ACTUALS</h4><p style="margin:0; color:var(--text-muted);">Savings, one-off spend and leavers for closed months.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">BASELINE</h4><p style="margin:0; color:var(--text-muted);">Base-year cost for ten departments and eleven categories, and three years of cost without the programme.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">TIMING and PHASING</h4><p style="margin:0; color:var(--text-muted);">Start month, delivery rate and monthly savings for the plan and three scenarios.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">COST_TO_ACHIEVE</h4><p style="margin:0; color:var(--text-muted);">One-off cost by initiative and month, capitalised and expensed.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">FTE_BRIDGE</h4><p style="margin:0; color:var(--text-muted);">Roles leaving by month, headcount by year, and a test against expected leavers.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">BENEFITS_TRACKER</h4><p style="margin:0; color:var(--text-muted);">Delivery against plan, status, stage and workstream.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">DEPARTMENTS</h4><p style="margin:0; color:var(--text-muted);">Cost after savings, against each department's savings target.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">COST_INCOME_WALK</h4><p style="margin:0; color:var(--text-muted);">The cost:income ratio by year, and the steps from the base year.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">VALUE</h4><p style="margin:0; color:var(--text-muted);">Net present value, payback and a ranking of initiatives.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">SCENARIOS</h4><p style="margin:0; color:var(--text-muted);">Base, Upside and Downside side by side, and a table of delay against delivery.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">OUTPUTS</h4><p style="margin:0; color:var(--text-muted);">A one-page summary for printing.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">CHECKS</h4><p style="margin:0; color:var(--text-muted);">41 integrity checks.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFFERENTIATORS -->
+  <section class="section">
+    <div class="container" style="max-width:900px;">
+      <h2>What makes it different</h2>
+      <div style="display:grid; gap:1.5rem; margin-top:2rem;">
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">Delivery so far drives the forecast</h3><p style="margin:0; line-height:1.7;">Once an initiative has started, open months continue at its own delivery rate. Initiatives still to start use a likelihood for their stage.</p></div>
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">Cost out and cost avoided are kept apart</h3><p style="margin:0; line-height:1.7;">An avoided cost was usually never in the base. It is tracked and ranked, but it does not improve the cost:income ratio or the programme value.</p></div>
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">The plan does not move</h3><p style="margin:0; line-height:1.7;">The approved plan keeps its start month, full delivery and Base inflation. A revised start changes the forecast and the tracker still shows the shortfall.</p></div>
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">Roles are tested against turnover</h3><p style="margin:0; line-height:1.7;">Roles that leave without redundancy are compared with the leavers each department would expect in a year.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPEC + CTA -->
+  <section class="section" style="background:var(--bg-alt, #0f1117);">
+    <div class="container" style="max-width:760px; text-align:center;">
+      <h2>Specifications</h2>
+      <p style="font-size:1.05rem; line-height:1.7; margin:1.5rem 0;">Excel (.xlsx) &middot; 18 tabs &middot; 36 months &middot; 30 initiatives &middot; 3 scenarios &middot; 41 integrity checks &middot; no macros &middot; instant download</p>
+      <p style="margin-top:2rem;">
+        <a href="https://payhip.com/b/dQ90B" target="_blank" rel="noopener" class="btn btn-primary btn-lg ls-buy-btn" data-model-id="cost-transformation">Buy Now - &pound;399</a>
+        &nbsp;&nbsp;
+        <a href="https://payhip.com/b/Z814w" target="_blank" rel="noopener" class="btn btn-secondary btn-lg ls-free-btn" data-model-id="cost-transformation">Download the Free Sample</a>
+      </p>
+      <p style="color:var(--text-muted); font-size:0.9rem; margin-top:1rem;">The free sample shows the results and every integrity check &middot; one-time purchase, no subscription &middot; secure checkout via Payhip &middot; prices exclude VAT, added at checkout where applicable</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container" style="max-width:760px;">
+      <h2>Frequently asked questions</h2>
+      <div style="display:grid; gap:1.5rem; margin-top:2rem;">
+        <div><h4 style="margin:0 0 0.5rem;">Can I load a programme that is already running?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">Yes. Set the last closed month and enter savings, one-off spend and leavers to date. The forecast starts from those figures. The programme must begin in the first month of a financial year.</p></div>
+        <div><h4 style="margin:0 0 0.5rem;">How is it different from the Cost Control Model?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">Cost Control reports one year of departmental cost against budget. This one follows a change programme over three years, initiative by initiative.</p></div>
+        <div><h4 style="margin:0 0 0.5rem;">What does it leave out?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">It covers one currency, 36 months, 30 initiatives, 10 departments and 11 cost categories. It does not test for overlap between initiatives, reconcile closed months to the ledger or book restructuring provisions.</p></div>
+        <div><h4 style="margin:0 0 0.5rem;">Are there macros?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">No. There is no VBA and no external data link. Every formula is open.</p></div>
+        <div><h4 style="margin:0 0 0.5rem;">What is in the free sample?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">The results page and the integrity checks of this model on its demo bank, plus a list of every tab in the full workbook. The sample holds values. Inputs, calculations and scenarios are in the full model.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED -->
+  <section class="section" style="background:var(--bg-alt, #0f1117);">
+    <div class="container" style="max-width:760px;">
+      <h2>Related</h2>
+      <ul style="list-style:none; padding:0; margin-top:1.5rem; display:grid; gap:0.75rem;">
+        <li><a href="/cost-control-model-excel.html" style="color:#C9A84C;">&rarr; Cost Control Model</a></li>
+        <li><a href="/bank-technology-cost-model-excel.html" style="color:#C9A84C;">&rarr; Bank Technology &amp; Change Cost</a></li>
+        <li><a href="/bank-ai-business-case-model-excel.html" style="color:#C9A84C;">&rarr; Bank AI Business Case &amp; Portfolio</a></li>
+        <li><a href="/models.html" style="color:#C9A84C;">&rarr; Full Model Catalogue</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section">
+    <div class="container" style="max-width:760px;">
+      <h2>About SFS Models</h2>
+      <p>SFS Models builds institutional-grade Excel financial models for banking and finance professionals, built by a banking practitioner. Open formulas, no VBA, every number traceable to an input, and a CHECKS tab in every workbook.</p>
+      <p style="margin-top:1rem;"><a href="/models.html" class="btn btn-secondary">Browse the full catalogue</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">SFS Models</a>
+        <p>Institutional-grade financial models for banks, fintechs, and advisory firms. Pre-built or custom.</p>
+          <!-- SFS-LINKEDIN --><p class="footer-follow" style="margin-top:0.75rem;"><a href="https://www.linkedin.com/company/sfs-models/" target="_blank" rel="noopener" style="color:#C9A84C;">Follow SFS Models on LinkedIn &rarr;</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Models</h4>
+        <ul>
+          <li><a href="models.html#banking-lending">Banking &amp; Lending</a></li>
+          <li><a href="models.html#treasury-capital-markets">Treasury</a></li>
+          <li><a href="models.html#risk-regulatory">Risk &amp; Regulatory</a></li>
+          <li><a href="models.html#valuation-corporate-finance">Valuation</a></li>
+          <li><a href="models.html#fpa-management-reporting">FP&amp;A</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="about.html#methodology">Methodology</a></li>
+            <li><a href="board-reporting.html">Board Reporting</a></li>
+          <li><a href="pricing.html#faq">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 SFS Models. All rights reserved.</span>
+      <span><a href="terms.html">Terms &amp; Conditions</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; London, UK &middot; sfsmodels362@gmail.com</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/scripts.js"></script>
+</body>
+</html>

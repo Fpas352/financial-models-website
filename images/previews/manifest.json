@@ -2228,5 +2228,215 @@
    "w": 1800,
    "h": 697
   }
+ ],
+ "cost-transformation": [
+  {
+   "file": "01_inputs.webp",
+   "thumb": "01_inputs.thumb.webp",
+   "role": "inputs",
+   "label": "Inputs",
+   "w": 1800,
+   "h": 689
+  },
+  {
+   "file": "02_benefits-tracker.webp",
+   "thumb": "02_benefits-tracker.thumb.webp",
+   "role": "engine",
+   "label": "Benefits Tracker",
+   "w": 1800,
+   "h": 898
+  },
+  {
+   "file": "03_outputs-headline-figures.webp",
+   "thumb": "03_outputs-headline-figures.thumb.webp",
+   "role": "outputs",
+   "label": "Outputs: headline figures",
+   "w": 1800,
+   "h": 1157
+  },
+  {
+   "file": "04_outputs-chart.webp",
+   "thumb": "04_outputs-chart.thumb.webp",
+   "role": "chart",
+   "label": "Savings a month, actual, forecast and plan",
+   "w": 1302,
+   "h": 936
+  },
+  {
+   "file": "05_checks.webp",
+   "thumb": "05_checks.thumb.webp",
+   "role": "checks",
+   "label": "Checks",
+   "w": 1800,
+   "h": 669
+  }
+ ],
+ "board-pack": [
+  {
+   "file": "01_inputs.webp",
+   "thumb": "01_inputs.thumb.webp",
+   "role": "inputs",
+   "label": "Inputs",
+   "w": 1800,
+   "h": 750
+  },
+  {
+   "file": "02_pack-income.webp",
+   "thumb": "02_pack-income.thumb.webp",
+   "role": "engine",
+   "label": "Pack Income",
+   "w": 1800,
+   "h": 1657
+  },
+  {
+   "file": "03_outputs-headline-figures.webp",
+   "thumb": "03_outputs-headline-figures.thumb.webp",
+   "role": "outputs",
+   "label": "Outputs: headline figures",
+   "w": 1800,
+   "h": 1148
+  },
+  {
+   "file": "04_outputs-chart.webp",
+   "thumb": "04_outputs-chart.thumb.webp",
+   "role": "chart",
+   "label": "Profit before tax by month",
+   "w": 1302,
+   "h": 936
+  },
+  {
+   "file": "05_checks.webp",
+   "thumb": "05_checks.thumb.webp",
+   "role": "checks",
+   "label": "Checks",
+   "w": 1800,
+   "h": 669
+  }
+ ],
+ "segment-profitability": [
+  {
+   "file": "01_inputs.webp",
+   "thumb": "01_inputs.thumb.webp",
+   "role": "inputs",
+   "label": "Inputs",
+   "w": 1800,
+   "h": 750
+  },
+  {
+   "file": "02_segment-pl.webp",
+   "thumb": "02_segment-pl.thumb.webp",
+   "role": "engine",
+   "label": "Segment PL",
+   "w": 1800,
+   "h": 989
+  },
+  {
+   "file": "03_outputs-headline-figures.webp",
+   "thumb": "03_outputs-headline-figures.thumb.webp",
+   "role": "outputs",
+   "label": "Outputs: headline figures",
+   "w": 1800,
+   "h": 1038
+  },
+  {
+   "file": "04_outputs-chart.webp",
+   "thumb": "04_outputs-chart.thumb.webp",
+   "role": "chart",
+   "label": "Return on tangible equity by segment",
+   "w": 1302,
+   "h": 819
+  },
+  {
+   "file": "05_checks.webp",
+   "thumb": "05_checks.thumb.webp",
+   "role": "checks",
+   "label": "Checks",
+   "w": 1800,
+   "h": 669
+  }
+ ],
+ "ai-business-case": [
+  {
+   "file": "01_inputs.webp",
+   "thumb": "01_inputs.thumb.webp",
+   "role": "inputs",
+   "label": "Inputs",
+   "w": 1800,
+   "h": 750
+  },
+  {
+   "file": "02_portfolio.webp",
+   "thumb": "02_portfolio.thumb.webp",
+   "role": "engine",
+   "label": "Portfolio",
+   "w": 1800,
+   "h": 986
+  },
+  {
+   "file": "03_outputs-headline-figures.webp",
+   "thumb": "03_outputs-headline-figures.thumb.webp",
+   "role": "outputs",
+   "label": "Outputs: headline figures",
+   "w": 1800,
+   "h": 992
+  },
+  {
+   "file": "04_outputs-chart.webp",
+   "thumb": "04_outputs-chart.thumb.webp",
+   "role": "chart",
+   "label": "Cumulative cash after tax",
+   "w": 1302,
+   "h": 819
+  },
+  {
+   "file": "05_checks.webp",
+   "thumb": "05_checks.thumb.webp",
+   "role": "checks",
+   "label": "Checks",
+   "w": 1800,
+   "h": 669
+  }
+ ],
+ "technology-cost": [
+  {
+   "file": "01_inputs.webp",
+   "thumb": "01_inputs.thumb.webp",
+   "role": "inputs",
+   "label": "Inputs",
+   "w": 1800,
+   "h": 750
+  },
+  {
+   "file": "02_renewals.webp",
+   "thumb": "02_renewals.thumb.webp",
+   "role": "engine",
+   "label": "Renewals",
+   "w": 1800,
+   "h": 870
+  },
+  {
+   "file": "03_outputs-headline-figures.webp",
+   "thumb": "03_outputs-headline-figures.thumb.webp",
+   "role": "outputs",
+   "label": "Outputs: headline figures",
+   "w": 1800,
+   "h": 960
+  },
+  {
+   "file": "04_outputs-chart.webp",
+   "thumb": "04_outputs-chart.thumb.webp",
+   "role": "chart",
+   "label": "Technology cost by year",
+   "w": 1302,
+   "h": 819
+  },
+  {
+   "file": "05_checks.webp",
+   "thumb": "05_checks.thumb.webp",
+   "role": "checks",
+   "label": "Checks",
+   "w": 1800,
+   "h": 669
+  }
  ]
 }

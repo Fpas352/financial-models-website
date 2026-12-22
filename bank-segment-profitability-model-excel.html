@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank Segment Profitability and Cost Allocation in Excel | SFS Models</title>
+<meta name="description" content="Bank segment profitability model in Excel. Funding cost, impairment, activity-based cost and equity charged to each segment, with five ways to share cost.">
+<meta name="keywords" content="segment profitability model excel, bank cost allocation model, activity based costing bank, rote by segment, step down allocation excel">
+<link rel="canonical" href="https://sfsmodels.org/bank-segment-profitability-model-excel.html">
+
+<!-- Open Graph / social -->
+<meta property="og:type" content="product">
+<meta property="og:title" content="Bank Segment Profitability and Cost Allocation in Excel | SFS Models">
+<meta property="og:description" content="Bank segment profitability model in Excel. Funding cost, impairment, activity-based cost and equity charged to each segment, with five ways to share cost.">
+<meta property="og:url" content="https://sfsmodels.org/bank-segment-profitability-model-excel.html">
+<meta property="og:site_name" content="SFS Models">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Bank Segment Profitability and Cost Allocation in Excel | SFS Models">
+<meta name="twitter:description" content="Bank segment profitability model in Excel. Funding cost, impairment, activity-based cost and equity charged to each segment, with five ways to share cost.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": "Bank Segment Profitability & Cost Allocation",
+  "description": "Bank segment profitability model in Excel. Funding cost, impairment, activity-based cost and equity charged to each segment, with five ways to share cost.",
+  "brand": {
+    "@type": "Brand",
+    "name": "SFS Models"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "399",
+    "priceCurrency": "GBP",
+    "availability": "https://schema.org/InStock",
+    "url": "https://sfsmodels.org/bank-segment-profitability-model-excel.html",
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "GB",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+    }
+  },
+  "image": "https://sfsmodels.org/images/previews/segment-profitability/03_outputs-headline-figures.webp"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I need activity volumes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for the pools you want to charge by activity. Any pool can use a simpler driver until you have the data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it set the funding rates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. You enter a funding rate for each product. The Funds Transfer Pricing Model builds those rates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does it leave out?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It uses annual averages for one legal entity in one currency. Total equity, operational risk assets and driver volumes do not change with the scenario. Impairment is a rate on balances. The exit test leaves out closure cost and the effect on other customers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are there macros?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. There is no VBA and no external data link. Every formula is open."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is in the free sample?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The results page and the integrity checks of this model on its demo bank, plus a list of every tab in the full workbook. The sample holds values. Inputs, calculations and scenarios are in the full model."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23C9A84C'/><text x='16' y='23' font-family='system-ui' font-size='20' font-weight='700' fill='%230A0C10' text-anchor='middle'>S</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<!-- SFS-ANALYTICS -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "7852444a13cc4cc78cdb4162c284e1de"}'></script>
+<!-- /SFS-ANALYTICS -->
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="index.html" class="logo">SFS Models</a>
+      <ul class="nav-links">
+        <li><a href="models.html">Models</a></li>
+        <li><a href="previews.html">Preview Models</a></li>
+        <li><a href="board-reporting.html">Board Reporting</a></li>
+        <li><a href="ai-guides.html">AI Guides</a></li>
+          <li><a href="/research/">Method Notes</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="contact.html" class="btn btn-primary btn-sm">Get a Custom Model</a>
+      </div>
+      <button class="hamburger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content">
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>Bank Segment Profitability &amp; Cost Allocation</h1>
+      <p>Shows what each segment of a bank earns once funding, impairment, shared cost and equity are charged to it, and how far the answer depends on the way cost is shared.</p>
+      <p style="margin-top:1.5rem;">
+        <a href="https://payhip.com/b/yP6Lv" target="_blank" rel="noopener" class="btn btn-primary ls-buy-btn" data-model-id="segment-profitability">Buy Now - &pound;399</a>
+        &nbsp;&nbsp;
+        <a href="https://payhip.com/b/PkLoa" target="_blank" rel="noopener" class="btn btn-secondary ls-free-btn" data-model-id="segment-profitability">Download the Free Sample</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- THE PROBLEM -->
+  <section class="section">
+    <div class="container" style="max-width:760px;">
+      <h2>The problem it solves</h2>
+      <p style="line-height:1.7; margin-top:1rem;">Segment results are argued over because the shared cost is. If it is spread by income or by balances, a segment can look strong or weak without anything in the business changing.</p>
+      <p style="line-height:1.7; margin-top:1rem;">This model charges each service by the activity that causes it, then repeats the result under four simpler methods. If a segment passes or fails in all five, the allocation is not what decides it.</p>
+      <h2 style="margin-top:2.5rem;">Who it's for</h2>
+      <p style="line-height:1.7; margin-top:1rem;">Finance business partners, heads of FP&amp;A and strategy teams at banks and building societies. Finance directors preparing a decision on pricing, growth or exit.</p>
+    </div>
+  </section>
+
+  <!-- WHAT'S IN THE MODEL -->
+  <section class="section" style="background:var(--bg-alt, #0f1117);">
+    <div class="container" style="max-width:900px;">
+      <h2>What's in the model</h2>
+      <p style="color:var(--text-muted); margin-top:0.75rem;">Every workbook opens on a COVER tab with instructions and a linked tab index. Then:</p>
+      <div style="display:grid; gap:1.25rem; margin-top:2rem;">
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">INPUTS</h4><p style="margin:0; color:var(--text-muted);">Scenario, years, tax, equity, up to six segments, and the accounts for year 1.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">PRODUCTS</h4><p style="margin:0; color:var(--text-muted);">Balances, rates, funding rate and impairment for up to 12 products.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">COST_POOLS and DRIVERS</h4><p style="margin:0; color:var(--text-muted);">Up to 26 cost pools, how each is charged, and 16 activity drivers with effort weights.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">SEGMENT_NII</h4><p style="margin:0; color:var(--text-muted);">Margin after funding cost by product, and income by segment.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">SUPPORT_COSTS and ALLOCATION</h4><p style="margin:0; color:var(--text-muted);">Support departments passed down step by step, then the share of each pool charged to each segment.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">ECL_CAPITAL</h4><p style="margin:0; color:var(--text-muted);">Impairment, risk-weighted assets and equity by segment.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">SEGMENT_PL and COST_MAP</h4><p style="margin:0; color:var(--text-muted);">Income statement by segment for three years, and which pool charges which segment.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">ROTE_BRIDGE</h4><p style="margin:0; color:var(--text-muted);">What makes up each return and what changed.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">METHODS</h4><p style="margin:0; color:var(--text-muted);">Return by segment under five ways of sharing cost.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">BREAK_EVEN</h4><p style="margin:0; color:var(--text-muted);">The pricing, cost or growth needed to earn the required return.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">EXIT_TEST</h4><p style="margin:0; color:var(--text-muted);">The bank without each segment, and the cost that stays behind.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">SCENARIOS</h4><p style="margin:0; color:var(--text-muted);">Base, Upside and Downside side by side.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">OUTPUTS</h4><p style="margin:0; color:var(--text-muted);">A one-page summary for printing.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">CHECKS</h4><p style="margin:0; color:var(--text-muted);">34 integrity checks.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFFERENTIATORS -->
+  <section class="section">
+    <div class="container" style="max-width:900px;">
+      <h2>What makes it different</h2>
+      <div style="display:grid; gap:1.5rem; margin-top:2rem;">
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">The method is tested</h3><p style="margin:0; line-height:1.7;">Activity drivers, income, balances, risk-weighted assets and direct cost are compared on one page. The model says which results depend on the choice.</p></div>
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">Segments add to your accounts</h3><p style="margin:0; line-height:1.7;">Year 1 is checked against the reported income, impairment, cost and profit you enter.</p></div>
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">Exit cost is realistic</h3><p style="margin:0; line-height:1.7;">Each pool has a share that would stop if a segment closed. The rest is left with the other segments.</p></div>
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">Return after equity</h3><p style="margin:0; line-height:1.7;">Each segment carries equity for its own risk-weighted assets, and is measured on return and on profit after the required return.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPEC + CTA -->
+  <section class="section" style="background:var(--bg-alt, #0f1117);">
+    <div class="container" style="max-width:760px; text-align:center;">
+      <h2>Specifications</h2>
+      <p style="font-size:1.05rem; line-height:1.7; margin:1.5rem 0;">Excel (.xlsx) &middot; 21 tabs &middot; 6 segments &middot; 12 products &middot; 26 cost pools &middot; 3 scenarios &middot; 34 integrity checks &middot; no macros &middot; instant download</p>
+      <p style="margin-top:2rem;">
+        <a href="https://payhip.com/b/yP6Lv" target="_blank" rel="noopener" class="btn btn-primary btn-lg ls-buy-btn" data-model-id="segment-profitability">Buy Now - &pound;399</a>
+        &nbsp;&nbsp;
+        <a href="https://payhip.com/b/PkLoa" target="_blank" rel="noopener" class="btn btn-secondary btn-lg ls-free-btn" data-model-id="segment-profitability">Download the Free Sample</a>
+      </p>
+      <p style="color:var(--text-muted); font-size:0.9rem; margin-top:1rem;">The free sample shows the results and every integrity check &middot; one-time purchase, no subscription &middot; secure checkout via Payhip &middot; prices exclude VAT, added at checkout where applicable</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container" style="max-width:760px;">
+      <h2>Frequently asked questions</h2>
+      <div style="display:grid; gap:1.5rem; margin-top:2rem;">
+        <div><h4 style="margin:0 0 0.5rem;">Do I need activity volumes?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">Yes, for the pools you want to charge by activity. Any pool can use a simpler driver until you have the data.</p></div>
+        <div><h4 style="margin:0 0 0.5rem;">Does it set the funding rates?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">No. You enter a funding rate for each product. The Funds Transfer Pricing Model builds those rates.</p></div>
+        <div><h4 style="margin:0 0 0.5rem;">What does it leave out?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">It uses annual averages for one legal entity in one currency. Total equity, operational risk assets and driver volumes do not change with the scenario. Impairment is a rate on balances. The exit test leaves out closure cost and the effect on other customers.</p></div>
+        <div><h4 style="margin:0 0 0.5rem;">Are there macros?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">No. There is no VBA and no external data link. Every formula is open.</p></div>
+        <div><h4 style="margin:0 0 0.5rem;">What is in the free sample?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">The results page and the integrity checks of this model on its demo bank, plus a list of every tab in the full workbook. The sample holds values. Inputs, calculations and scenarios are in the full model.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED -->
+  <section class="section" style="background:var(--bg-alt, #0f1117);">
+    <div class="container" style="max-width:760px;">
+      <h2>Related</h2>
+      <ul style="list-style:none; padding:0; margin-top:1.5rem; display:grid; gap:0.75rem;">
+        <li><a href="/funds-transfer-pricing-model-excel.html" style="color:#C9A84C;">&rarr; Funds Transfer Pricing Model</a></li>
+        <li><a href="/cost-control-model-excel.html" style="color:#C9A84C;">&rarr; Cost Control Model</a></li>
+        <li><a href="/bank-board-pack-excel.html" style="color:#C9A84C;">&rarr; Bank Board &amp; Finance Committee Pack</a></li>
+        <li><a href="/models.html" style="color:#C9A84C;">&rarr; Full Model Catalogue</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section">
+    <div class="container" style="max-width:760px;">
+      <h2>About SFS Models</h2>
+      <p>SFS Models builds institutional-grade Excel financial models for banking and finance professionals, built by a banking practitioner. Open formulas, no VBA, every number traceable to an input, and a CHECKS tab in every workbook.</p>
+      <p style="margin-top:1rem;"><a href="/models.html" class="btn btn-secondary">Browse the full catalogue</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">SFS Models</a>
+        <p>Institutional-grade financial models for banks, fintechs, and advisory firms. Pre-built or custom.</p>
+          <!-- SFS-LINKEDIN --><p class="footer-follow" style="margin-top:0.75rem;"><a href="https://www.linkedin.com/company/sfs-models/" target="_blank" rel="noopener" style="color:#C9A84C;">Follow SFS Models on LinkedIn &rarr;</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Models</h4>
+        <ul>
+          <li><a href="models.html#banking-lending">Banking &amp; Lending</a></li>
+          <li><a href="models.html#treasury-capital-markets">Treasury</a></li>
+          <li><a href="models.html#risk-regulatory">Risk &amp; Regulatory</a></li>
+          <li><a href="models.html#valuation-corporate-finance">Valuation</a></li>
+          <li><a href="models.html#fpa-management-reporting">FP&amp;A</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="about.html#methodology">Methodology</a></li>
+            <li><a href="board-reporting.html">Board Reporting</a></li>
+          <li><a href="pricing.html#faq">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 SFS Models. All rights reserved.</span>
+      <span><a href="terms.html">Terms &amp; Conditions</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; London, UK &middot; sfsmodels362@gmail.com</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/scripts.js"></script>
+</body>
+</html>

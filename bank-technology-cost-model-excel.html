@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank Technology Cost and IT Budget Model in Excel | SFS Models</title>
+<meta name="description" content="Technology cost model in Excel for a bank. Teams, contracts, cloud and projects over five years, with capitalisation, amortisation and renewals.">
+<meta name="keywords" content="technology cost model excel, it budget model bank, run vs change cost, software capitalisation amortisation model, contract renewal tracker excel">
+<link rel="canonical" href="https://sfsmodels.org/bank-technology-cost-model-excel.html">
+
+<!-- Open Graph / social -->
+<meta property="og:type" content="product">
+<meta property="og:title" content="Bank Technology Cost and IT Budget Model in Excel | SFS Models">
+<meta property="og:description" content="Technology cost model in Excel for a bank. Teams, contracts, cloud and projects over five years, with capitalisation, amortisation and renewals.">
+<meta property="og:url" content="https://sfsmodels.org/bank-technology-cost-model-excel.html">
+<meta property="og:site_name" content="SFS Models">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Bank Technology Cost and IT Budget Model in Excel | SFS Models">
+<meta name="twitter:description" content="Technology cost model in Excel for a bank. Teams, contracts, cloud and projects over five years, with capitalisation, amortisation and renewals.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": "Bank Technology & Change Cost",
+  "description": "Technology cost model in Excel for a bank. Teams, contracts, cloud and projects over five years, with capitalisation, amortisation and renewals.",
+  "brand": {
+    "@type": "Brand",
+    "name": "SFS Models"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "299",
+    "priceCurrency": "GBP",
+    "availability": "https://schema.org/InStock",
+    "url": "https://sfsmodels.org/bank-technology-cost-model-excel.html",
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "GB",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+    }
+  },
+  "image": "https://sfsmodels.org/images/previews/technology-cost/03_outputs-headline-figures.webp"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does it decide what can be capitalised?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. You enter one capitalised share for each project from your own accounting policy. Projects below the threshold are expensed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is it different from the Capital Expenditure Model?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Capital Expenditure Model appraises individual projects. This one forecasts the cost of the whole department, including teams, contracts and cloud."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does it leave out?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Project spending is even over the build. Leases, tax and VAT are not modelled separately, and benefits in other departments are left out. Limits are 10 teams, 24 contracts, 10 cloud services, 26 projects and 12 assets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are there macros?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. There is no VBA and no external data link. Every formula is open."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is in the free sample?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The results page and the integrity checks of this model on its demo bank, plus a list of every tab in the full workbook. The sample holds values. Inputs, calculations and scenarios are in the full model."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23C9A84C'/><text x='16' y='23' font-family='system-ui' font-size='20' font-weight='700' fill='%230A0C10' text-anchor='middle'>S</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<!-- SFS-ANALYTICS -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "7852444a13cc4cc78cdb4162c284e1de"}'></script>
+<!-- /SFS-ANALYTICS -->
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="index.html" class="logo">SFS Models</a>
+      <ul class="nav-links">
+        <li><a href="models.html">Models</a></li>
+        <li><a href="previews.html">Preview Models</a></li>
+        <li><a href="board-reporting.html">Board Reporting</a></li>
+        <li><a href="ai-guides.html">AI Guides</a></li>
+          <li><a href="/research/">Method Notes</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="contact.html" class="btn btn-primary btn-sm">Get a Custom Model</a>
+      </div>
+      <button class="hamburger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content">
+
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>Bank Technology &amp; Change Cost</h1>
+      <p>Forecasts the whole cost of a bank's technology department for five years. Contracts go through renewal, project spending is split between capital and expense, and each project shows the cost it leaves behind.</p>
+      <p style="margin-top:1.5rem;">
+        <a href="https://payhip.com/b/tK8jw" target="_blank" rel="noopener" class="btn btn-primary ls-buy-btn" data-model-id="technology-cost">Buy Now - &pound;299</a>
+        &nbsp;&nbsp;
+        <a href="https://payhip.com/b/OzjNM" target="_blank" rel="noopener" class="btn btn-secondary ls-free-btn" data-model-id="technology-cost">Download the Free Sample</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- THE PROBLEM -->
+  <section class="section">
+    <div class="container" style="max-width:760px;">
+      <h2>The problem it solves</h2>
+      <p style="line-height:1.7; margin-top:1rem;">A technology budget often looks under control because project spending is capitalised. The amortisation and the new running cost arrive after go-live, when the project team has gone.</p>
+      <p style="line-height:1.7; margin-top:1rem;">This model carries every project through to the charge that follows. It puts that beside teams, contracts and cloud, so the total for year five is visible when the project is approved.</p>
+      <h2 style="margin-top:2.5rem;">Who it's for</h2>
+      <p style="line-height:1.7; margin-top:1rem;">Finance business partners to a chief information officer, technology finance managers and heads of FP&amp;A at banks, building societies and lenders.</p>
+    </div>
+  </section>
+
+  <!-- WHAT'S IN THE MODEL -->
+  <section class="section" style="background:var(--bg-alt, #0f1117);">
+    <div class="container" style="max-width:900px;">
+      <h2>What's in the model</h2>
+      <p style="color:var(--text-muted); margin-top:0.75rem;">Every workbook opens on a COVER tab with instructions and a linked tab index. Then:</p>
+      <div style="display:grid; gap:1.25rem; margin-top:2rem;">
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">INPUTS</h4><p style="margin:0; color:var(--text-muted);">Scenario, growth rates, capitalisation threshold and asset lives.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">TEAMS</h4><p style="margin:0; color:var(--text-muted);">People and contractors by team, and the time free for projects.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">CONTRACTS</h4><p style="margin:0; color:var(--text-muted);">Up to 24 contracts: cost, index, renewal, notice, plan and licences paid for and used.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">CLOUD</h4><p style="margin:0; color:var(--text-muted);">Units, price, growth, commitment discount and waste for up to 10 services.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">CHANGE_PORTFOLIO</h4><p style="margin:0; color:var(--text-muted);">Up to 26 projects: timing, cost, capitalised share, and run cost added and removed.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">ASSETS and OTHER_COSTS</h4><p style="margin:0; color:var(--text-muted);">Book value and life of current assets, other costs, bank income, change limit and cost target.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">RUN_COSTS and CHANGE_COSTS</h4><p style="margin:0; color:var(--text-muted);">The quarterly forecast by team, contract, service and project.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">CAPITALISATION and AMORTISATION</h4><p style="margin:0; color:var(--text-muted);">What goes on the balance sheet, and the charge on current assets and new projects.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">COST_OUTLOOK</h4><p style="margin:0; color:var(--text-muted);">Total cost by year against the target, and change spending against its limit.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">COST_BRIDGE</h4><p style="margin:0; color:var(--text-muted);">Why cost moves from year 1 to the year you choose.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">RENEWALS</h4><p style="margin:0; color:var(--text-muted);">Contracts in order of decision date, with the cost of unused licences.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">PROJECT_VIEW</h4><p style="margin:0; color:var(--text-muted);">Spending, and the yearly cost each project leaves behind.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">SCENARIOS</h4><p style="margin:0; color:var(--text-muted);">Base, Upside and Downside side by side.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">OUTPUTS</h4><p style="margin:0; color:var(--text-muted);">A one-page summary for printing.</p></div>
+        <div style="border-left:3px solid #C9A84C; padding-left:1rem;"><h4 style="margin:0 0 0.4rem; font-family: 'DM Serif Display', serif;">CHECKS</h4><p style="margin:0; color:var(--text-muted);">32 integrity checks.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFFERENTIATORS -->
+  <section class="section">
+    <div class="container" style="max-width:900px;">
+      <h2>What makes it different</h2>
+      <div style="display:grid; gap:1.5rem; margin-top:2rem;">
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">Every project has an afterlife</h3><p style="margin:0; line-height:1.7;">Amortisation starts at go-live, together with the run cost added and removed. PROJECT_VIEW shows the yearly total for each project.</p></div>
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">Renewals are dated by decision</h3><p style="margin:0; line-height:1.7;">Contracts are listed by the last quarter in which notice can be given, with the cost if nothing is done and the cost on plan.</p></div>
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">Own staff are counted once</h3><p style="margin:0; line-height:1.7;">Time spent on projects moves out of running cost and into change. It is compared with the time each team has free.</p></div>
+        <div><h3 style="margin:0 0 0.4rem; color:#C9A84C;">Replaced assets are written down in time</h3><p style="margin:0; line-height:1.7;">If a project replaces a system, the old asset reaches zero before go-live. A delay in the scenario moves the date.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPEC + CTA -->
+  <section class="section" style="background:var(--bg-alt, #0f1117);">
+    <div class="container" style="max-width:760px; text-align:center;">
+      <h2>Specifications</h2>
+      <p style="font-size:1.05rem; line-height:1.7; margin:1.5rem 0;">Excel (.xlsx) &middot; 23 tabs &middot; 20 quarters &middot; 24 contracts &middot; 26 projects &middot; 3 scenarios &middot; 32 integrity checks &middot; no macros &middot; instant download</p>
+      <p style="margin-top:2rem;">
+        <a href="https://payhip.com/b/tK8jw" target="_blank" rel="noopener" class="btn btn-primary btn-lg ls-buy-btn" data-model-id="technology-cost">Buy Now - &pound;299</a>
+        &nbsp;&nbsp;
+        <a href="https://payhip.com/b/OzjNM" target="_blank" rel="noopener" class="btn btn-secondary btn-lg ls-free-btn" data-model-id="technology-cost">Download the Free Sample</a>
+      </p>
+      <p style="color:var(--text-muted); font-size:0.9rem; margin-top:1rem;">The free sample shows the results and every integrity check &middot; one-time purchase, no subscription &middot; secure checkout via Payhip &middot; prices exclude VAT, added at checkout where applicable</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container" style="max-width:760px;">
+      <h2>Frequently asked questions</h2>
+      <div style="display:grid; gap:1.5rem; margin-top:2rem;">
+        <div><h4 style="margin:0 0 0.5rem;">Does it decide what can be capitalised?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">No. You enter one capitalised share for each project from your own accounting policy. Projects below the threshold are expensed.</p></div>
+        <div><h4 style="margin:0 0 0.5rem;">How is it different from the Capital Expenditure Model?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">The Capital Expenditure Model appraises individual projects. This one forecasts the cost of the whole department, including teams, contracts and cloud.</p></div>
+        <div><h4 style="margin:0 0 0.5rem;">What does it leave out?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">Project spending is even over the build. Leases, tax and VAT are not modelled separately, and benefits in other departments are left out. Limits are 10 teams, 24 contracts, 10 cloud services, 26 projects and 12 assets.</p></div>
+        <div><h4 style="margin:0 0 0.5rem;">Are there macros?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">No. There is no VBA and no external data link. Every formula is open.</p></div>
+        <div><h4 style="margin:0 0 0.5rem;">What is in the free sample?</h4><p style="margin:0; color:var(--text-muted); line-height:1.7;">The results page and the integrity checks of this model on its demo bank, plus a list of every tab in the full workbook. The sample holds values. Inputs, calculations and scenarios are in the full model.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED -->
+  <section class="section" style="background:var(--bg-alt, #0f1117);">
+    <div class="container" style="max-width:760px;">
+      <h2>Related</h2>
+      <ul style="list-style:none; padding:0; margin-top:1.5rem; display:grid; gap:0.75rem;">
+        <li><a href="/bank-cost-transformation-model-excel.html" style="color:#C9A84C;">&rarr; Bank Cost Transformation Programme</a></li>
+        <li><a href="/capex-model-excel.html" style="color:#C9A84C;">&rarr; Capital Expenditure Model</a></li>
+        <li><a href="/ias-38-capitalisation-model-excel.html" style="color:#C9A84C;">&rarr; IAS 38 Capitalisation Model</a></li>
+        <li><a href="/models.html" style="color:#C9A84C;">&rarr; Full Model Catalogue</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section">
+    <div class="container" style="max-width:760px;">
+      <h2>About SFS Models</h2>
+      <p>SFS Models builds institutional-grade Excel financial models for banking and finance professionals, built by a banking practitioner. Open formulas, no VBA, every number traceable to an input, and a CHECKS tab in every workbook.</p>
+      <p style="margin-top:1rem;"><a href="/models.html" class="btn btn-secondary">Browse the full catalogue</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">SFS Models</a>
+        <p>Institutional-grade financial models for banks, fintechs, and advisory firms. Pre-built or custom.</p>
+          <!-- SFS-LINKEDIN --><p class="footer-follow" style="margin-top:0.75rem;"><a href="https://www.linkedin.com/company/sfs-models/" target="_blank" rel="noopener" style="color:#C9A84C;">Follow SFS Models on LinkedIn &rarr;</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Models</h4>
+        <ul>
+          <li><a href="models.html#banking-lending">Banking &amp; Lending</a></li>
+          <li><a href="models.html#treasury-capital-markets">Treasury</a></li>
+          <li><a href="models.html#risk-regulatory">Risk &amp; Regulatory</a></li>
+          <li><a href="models.html#valuation-corporate-finance">Valuation</a></li>
+          <li><a href="models.html#fpa-management-reporting">FP&amp;A</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="about.html#methodology">Methodology</a></li>
+            <li><a href="board-reporting.html">Board Reporting</a></li>
+          <li><a href="pricing.html#faq">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 SFS Models. All rights reserved.</span>
+      <span><a href="terms.html">Terms &amp; Conditions</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; London, UK &middot; sfsmodels362@gmail.com</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/scripts.js"></script>
+</body>
+</html>

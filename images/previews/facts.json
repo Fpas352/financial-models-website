@@ -589,5 +589,55 @@
    "Upside",
    "Downside"
   ]
+ },
+ "cost-transformation": {
+  "tabs": 18,
+  "checks": 41,
+  "failing": 0,
+  "scenarios": [
+   "Base",
+   "Upside",
+   "Downside"
+  ]
+ },
+ "board-pack": {
+  "tabs": 27,
+  "checks": 40,
+  "failing": 0,
+  "scenarios": [
+   "Base",
+   "Upside",
+   "Downside"
+  ]
+ },
+ "segment-profitability": {
+  "tabs": 21,
+  "checks": 34,
+  "failing": 0,
+  "scenarios": [
+   "Base",
+   "Upside",
+   "Downside"
+  ]
+ },
+ "ai-business-case": {
+  "tabs": 21,
+  "checks": 25,
+  "failing": 0,
+  "scenarios": [
+   "Base",
+   "Upside",
+   "Downside"
+  ]
+ },
+ "technology-cost": {
+  "tabs": 23,
+  "checks": 32,
+  "failing": 0,
+  "scenarios": [
+   "Base",
+   "Upside",
+   "Downside"
+  ]
  }
 }

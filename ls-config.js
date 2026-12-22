@@ -646,6 +646,56 @@ const LS_PRODUCTS = {
     freeUrl: "https://sfsmodels.lemonsqueezy.com/checkout/buy/8e86d432-050a-406a-ad0e-982aa702fe7c",
     checkoutEmbed: true,
   },
+
+  "cost-transformation": {
+    payhipBuy: "https://payhip.com/b/dQ90B",
+    payhipFree: "https://payhip.com/b/Z814w",
+    name: "Bank Cost Transformation Programme",
+    price: "£399",
+    buyUrl: "https://payhip.com/b/dQ90B",
+    freeUrl: "https://payhip.com/b/Z814w",
+    checkoutEmbed: true,
+  },
+
+  "board-pack": {
+    payhipBuy: "https://payhip.com/b/odmjS",
+    payhipFree: "https://payhip.com/b/qG7Ci",
+    name: "Bank Board & Finance Committee Pack",
+    price: "£399",
+    buyUrl: "https://payhip.com/b/odmjS",
+    freeUrl: "https://payhip.com/b/qG7Ci",
+    checkoutEmbed: true,
+  },
+
+  "segment-profitability": {
+    payhipBuy: "https://payhip.com/b/yP6Lv",
+    payhipFree: "https://payhip.com/b/PkLoa",
+    name: "Bank Segment Profitability & Cost Allocation",
+    price: "£399",
+    buyUrl: "https://payhip.com/b/yP6Lv",
+    freeUrl: "https://payhip.com/b/PkLoa",
+    checkoutEmbed: true,
+  },
+
+  "ai-business-case": {
+    payhipBuy: "https://payhip.com/b/ls3C8",
+    payhipFree: "https://payhip.com/b/6SKnu",
+    name: "Bank AI Business Case & Portfolio",
+    price: "£299",
+    buyUrl: "https://payhip.com/b/ls3C8",
+    freeUrl: "https://payhip.com/b/6SKnu",
+    checkoutEmbed: true,
+  },
+
+  "technology-cost": {
+    payhipBuy: "https://payhip.com/b/tK8jw",
+    payhipFree: "https://payhip.com/b/OzjNM",
+    name: "Bank Technology & Change Cost",
+    price: "£299",
+    buyUrl: "https://payhip.com/b/tK8jw",
+    freeUrl: "https://payhip.com/b/OzjNM",
+    checkoutEmbed: true,
+  },
 };
 
 // Make available to ES modules
