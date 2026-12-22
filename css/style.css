@@ -273,6 +273,14 @@ h4 { font-size: 1.1rem; }
 
 .nav-cta { display: flex; align-items: center; }
 
+/* Seven menu items: tighten the row on small laptops and tablets so labels stay on one line */
+@media (min-width: 769px) and (max-width: 1140px) {
+  .nav-links { gap: clamp(10px, 1.9vw, 22px); }
+  .nav-links a { font-size: clamp(.72rem, 1.32vw, .84rem); white-space: nowrap; }
+  .nav-inner .logo { white-space: nowrap; }
+}
+@media (min-width: 769px) and (max-width: 1010px) { .nav-cta { display: none; } }
+
 .hamburger {
   display: none;
   background: none;
@@ -730,6 +738,7 @@ section {
   padding: 160px 0 80px;
   text-align: center;
   position: relative;
+  overflow: hidden; /* the glow is wider than a phone screen */
 }
 
 .page-hero::before {
