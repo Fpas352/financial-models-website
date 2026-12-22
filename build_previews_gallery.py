@@ -144,8 +144,8 @@ def gallery(key, model, shots, fact, free, vid=None):
     elif free and (not LEAD_TILE or len(parts) == 4):  # otherwise the free-sample tile
         parts.append(
             f'<a class="preview-cta" href="{free}" target="_blank" rel="noopener" data-model-id="{key}">'
-            f'<strong>See every tab</strong>'
-            f'<span>The free sample has every tab, chart and check, with real results on demo data.</span>'
+            f'<strong>See the results</strong>'
+            f'<span>The free sample has the results tab, every integrity check and a list of the tabs in the full model, on demo data.</span>'
             f'<em>Download the free sample &rarr;</em></a>')
     return "<!--shots-->" + "".join(parts) + "<!--/shots-->"
 

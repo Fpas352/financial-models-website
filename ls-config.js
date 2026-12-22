@@ -224,9 +224,9 @@ const LS_PRODUCTS = {
     checkoutEmbed: true,
   },
 
-  // Off sale since 22 Dec 2026 while it is rebuilt. Restore these two lines to relist:
-  // payhipBuy: "https://payhip.com/b/WAwTa", payhipFree: "https://payhip.com/b/oTEK3"
   "budget-variance": {
+    payhipBuy: "https://payhip.com/b/WAwTa",
+    payhipFree: "https://payhip.com/b/oTEK3",
     name: "Budget vs Actual Variance Model",
     price: "£149",
     buyUrl: "https://sfsmodels.lemonsqueezy.com/checkout/buy/8acd3dc6-5662-41ba-bc09-a7a28af21dff",
@@ -234,9 +234,9 @@ const LS_PRODUCTS = {
     checkoutEmbed: true,
   },
 
-  // Off sale since 22 Dec 2026 while it is rebuilt. Restore these two lines to relist:
-  // payhipBuy: "https://payhip.com/b/fEGt1", payhipFree: "https://payhip.com/b/lroV4"
   "rolling-forecast": {
+    payhipBuy: "https://payhip.com/b/fEGt1",
+    payhipFree: "https://payhip.com/b/lroV4",
     name: "Rolling Forecast Model",
     price: "£149",
     buyUrl: "https://sfsmodels.lemonsqueezy.com/checkout/buy/5e0df751-64c6-407a-9481-c167c99a9fd7",
@@ -244,9 +244,9 @@ const LS_PRODUCTS = {
     checkoutEmbed: true,
   },
 
-  // Off sale since 22 Dec 2026 while it is rebuilt. Restore these two lines to relist:
-  // payhipBuy: "https://payhip.com/b/qI5x2", payhipFree: "https://payhip.com/b/Xvy6A"
   "budget-forecast": {
+    payhipBuy: "https://payhip.com/b/qI5x2",
+    payhipFree: "https://payhip.com/b/Xvy6A",
     name: "Budget vs Forecast Model",
     price: "£149",
     buyUrl: "https://sfsmodels.lemonsqueezy.com/checkout/buy/833fc9ac-8ced-4c3a-852a-e09e9f5f6af2",
@@ -254,9 +254,9 @@ const LS_PRODUCTS = {
     checkoutEmbed: true,
   },
 
-  // Off sale since 22 Dec 2026 while it is rebuilt. Restore these two lines to relist:
-  // payhipBuy: "https://payhip.com/b/wW5lU", payhipFree: "https://payhip.com/b/4t8Pm"
   "cost-control": {
+    payhipBuy: "https://payhip.com/b/wW5lU",
+    payhipFree: "https://payhip.com/b/4t8Pm",
     name: "Cost Control Model",
     price: "£149",
     buyUrl: "https://sfsmodels.lemonsqueezy.com/checkout/buy/b55b9694-4bb7-4de5-a8ad-577ce6ea1894",
@@ -264,9 +264,9 @@ const LS_PRODUCTS = {
     checkoutEmbed: true,
   },
 
-  // Off sale since 22 Dec 2026 while it is rebuilt. Restore these two lines to relist:
-  // payhipBuy: "https://payhip.com/b/vocTC", payhipFree: "https://payhip.com/b/tF8jU"
   "management-accounts": {
+    payhipBuy: "https://payhip.com/b/vocTC",
+    payhipFree: "https://payhip.com/b/tF8jU",
     name: "Management Accounts Pack",
     price: "£199",
     buyUrl: "https://sfsmodels.lemonsqueezy.com/checkout/buy/96762927-d7c9-4b01-a860-a08e7d462680",

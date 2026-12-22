@@ -456,19 +456,19 @@
   </url>
   <url>
     <loc>https://sfsmodels.org/budget-vs-actual-variance-model-excel.html</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sfsmodels.org/budget-vs-forecast-model-excel.html</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sfsmodels.org/management-accounts-pack-excel.html</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -588,4 +588,16 @@
   </url>
   <url><loc>https://sfsmodels.org/blog/lcr-calculation-worked-example.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://sfsmodels.org/board-reporting.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url>
+    <loc>https://sfsmodels.org/rolling-forecast-model-excel.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sfsmodels.org/cost-control-model-excel.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

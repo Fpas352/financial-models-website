@@ -874,31 +874,31 @@
    "role": "inputs",
    "label": "Inputs",
    "w": 1800,
-   "h": 1105
+   "h": 587
   },
   {
-   "file": "02_variance.webp",
-   "thumb": "02_variance.thumb.webp",
+   "file": "02_exceptions.webp",
+   "thumb": "02_exceptions.thumb.webp",
    "role": "engine",
-   "label": "Variance",
+   "label": "Exceptions",
    "w": 1800,
-   "h": 868
+   "h": 928
   },
   {
-   "file": "03_dashboard-headline-figures.webp",
-   "thumb": "03_dashboard-headline-figures.thumb.webp",
+   "file": "03_outputs-headline-figures.webp",
+   "thumb": "03_outputs-headline-figures.thumb.webp",
    "role": "outputs",
-   "label": "Dashboard: headline figures",
+   "label": "Outputs: headline figures",
    "w": 1800,
-   "h": 1103
+   "h": 1299
   },
   {
-   "file": "04_budget-vs-actual-revenue-by-department-y.webp",
-   "thumb": "04_budget-vs-actual-revenue-by-department-y.thumb.webp",
+   "file": "04_outputs-chart.webp",
+   "thumb": "04_outputs-chart.thumb.webp",
    "role": "chart",
-   "label": "Budget vs Actual Revenue by Department (YTD)\nWealth Management highest on Budget, at 513,912",
-   "w": 1467,
-   "h": 942
+   "label": "Profit against budget by month",
+   "w": 1302,
+   "h": 852
   },
   {
    "file": "05_checks.webp",
@@ -906,7 +906,7 @@
    "role": "checks",
    "label": "Checks",
    "w": 1800,
-   "h": 740
+   "h": 669
   }
  ],
  "rolling-forecast": [
@@ -915,32 +915,32 @@
    "thumb": "01_inputs.thumb.webp",
    "role": "inputs",
    "label": "Inputs",
-   "w": 1725,
-   "h": 1296
+   "w": 1800,
+   "h": 750
   },
   {
-   "file": "02_rolling-forecast.webp",
-   "thumb": "02_rolling-forecast.thumb.webp",
+   "file": "02_variance.webp",
+   "thumb": "02_variance.thumb.webp",
    "role": "engine",
-   "label": "Rolling Forecast",
+   "label": "Variance",
    "w": 1800,
-   "h": 915
+   "h": 1006
   },
   {
-   "file": "03_dashboard-headline-figures.webp",
-   "thumb": "03_dashboard-headline-figures.thumb.webp",
+   "file": "03_outputs-headline-figures.webp",
+   "thumb": "03_outputs-headline-figures.thumb.webp",
    "role": "outputs",
-   "label": "Dashboard: headline figures",
+   "label": "Outputs: headline figures",
    "w": 1800,
-   "h": 584
+   "h": 914
   },
   {
-   "file": "04_revenue-actual-fc-vs-budget.webp",
-   "thumb": "04_revenue-actual-fc-vs-budget.thumb.webp",
+   "file": "04_outputs-chart.webp",
+   "thumb": "04_outputs-chart.thumb.webp",
    "role": "chart",
-   "label": "Revenue: Actual/FC vs Budget",
-   "w": 1800,
-   "h": 908
+   "label": "Profit before tax by quarter, forecast and budget",
+   "w": 1302,
+   "h": 936
   },
   {
    "file": "05_checks.webp",
@@ -948,7 +948,7 @@
    "role": "checks",
    "label": "Checks",
    "w": 1800,
-   "h": 756
+   "h": 669
   }
  ],
  "budget-forecast": [
@@ -958,31 +958,31 @@
    "role": "inputs",
    "label": "Inputs",
    "w": 1800,
-   "h": 932
+   "h": 634
   },
   {
-   "file": "02_cost-budget.webp",
-   "thumb": "02_cost-budget.thumb.webp",
+   "file": "02_bridge.webp",
+   "thumb": "02_bridge.thumb.webp",
    "role": "engine",
-   "label": "Cost Budget",
+   "label": "Bridge",
    "w": 1800,
-   "h": 847
+   "h": 712
   },
   {
-   "file": "03_dashboard-headline-figures.webp",
-   "thumb": "03_dashboard-headline-figures.thumb.webp",
+   "file": "03_outputs-headline-figures.webp",
+   "thumb": "03_outputs-headline-figures.thumb.webp",
    "role": "outputs",
-   "label": "Dashboard: headline figures",
+   "label": "Outputs: headline figures",
    "w": 1800,
-   "h": 989
+   "h": 1010
   },
   {
-   "file": "04_revenue-by-department-monthly-corporate-.webp",
-   "thumb": "04_revenue-by-department-monthly-corporate-.thumb.webp",
+   "file": "04_outputs-chart.webp",
+   "thumb": "04_outputs-chart.thumb.webp",
    "role": "chart",
-   "label": "Revenue by Department (Monthly)\nCorporate Banki flat at 10,238",
-   "w": 1644,
-   "h": 987
+   "label": "Profit before tax by month, forecast and budget",
+   "w": 1302,
+   "h": 936
   },
   {
    "file": "05_checks.webp",
@@ -990,7 +990,7 @@
    "role": "checks",
    "label": "Checks",
    "w": 1800,
-   "h": 730
+   "h": 669
   }
  ],
  "cost-control": [
@@ -1000,31 +1000,31 @@
    "role": "inputs",
    "label": "Inputs",
    "w": 1800,
-   "h": 1040
+   "h": 659
   },
   {
-   "file": "02_cost-detail.webp",
-   "thumb": "02_cost-detail.thumb.webp",
+   "file": "02_allocation.webp",
+   "thumb": "02_allocation.thumb.webp",
    "role": "engine",
-   "label": "Cost Detail",
+   "label": "Allocation",
    "w": 1800,
-   "h": 942
+   "h": 1024
   },
   {
-   "file": "03_dashboard-headline-figures.webp",
-   "thumb": "03_dashboard-headline-figures.thumb.webp",
+   "file": "03_outputs-headline-figures.webp",
+   "thumb": "03_outputs-headline-figures.thumb.webp",
    "role": "outputs",
-   "label": "Dashboard: headline figures",
+   "label": "Outputs: headline figures",
    "w": 1800,
-   "h": 515
+   "h": 987
   },
   {
-   "file": "04_total-cost-by-department-nature-technolo.webp",
-   "thumb": "04_total-cost-by-department-nature-technolo.thumb.webp",
+   "file": "04_outputs-chart.webp",
+   "thumb": "04_outputs-chart.thumb.webp",
    "role": "chart",
-   "label": "Total Cost by Department & Nature\nTechnology highest on People, at 847,874",
-   "w": 1617,
-   "h": 816
+   "label": "Monthly cost, actual and forecast against budget",
+   "w": 1302,
+   "h": 936
   },
   {
    "file": "05_checks.webp",
@@ -1032,7 +1032,7 @@
    "role": "checks",
    "label": "Checks",
    "w": 1800,
-   "h": 755
+   "h": 669
   }
  ],
  "management-accounts": [
@@ -1042,31 +1042,31 @@
    "role": "inputs",
    "label": "Inputs",
    "w": 1800,
-   "h": 1222
+   "h": 603
   },
   {
-   "file": "02_divisional.webp",
-   "thumb": "02_divisional.thumb.webp",
+   "file": "02_pl-month.webp",
+   "thumb": "02_pl-month.thumb.webp",
    "role": "engine",
-   "label": "Divisional",
+   "label": "PL Month",
    "w": 1800,
-   "h": 906
+   "h": 949
   },
   {
-   "file": "03_dashboard-headline-figures.webp",
-   "thumb": "03_dashboard-headline-figures.thumb.webp",
+   "file": "03_outputs-headline-figures.webp",
+   "thumb": "03_outputs-headline-figures.thumb.webp",
    "role": "outputs",
-   "label": "Dashboard: headline figures",
+   "label": "Outputs: headline figures",
    "w": 1800,
-   "h": 1235
+   "h": 1278
   },
   {
-   "file": "04_monthly-revenue-ebitda-trend-revenue-up-.webp",
-   "thumb": "04_monthly-revenue-ebitda-trend-revenue-up-.thumb.webp",
+   "file": "04_outputs-chart.webp",
+   "thumb": "04_outputs-chart.thumb.webp",
    "role": "chart",
-   "label": "Monthly Revenue & EBITDA Trend\nRevenue up from 229,926 to 267,450",
-   "w": 1617,
-   "h": 936
+   "label": "Profit before tax by month, actual and budget",
+   "w": 1800,
+   "h": 522
   },
   {
    "file": "05_checks.webp",
@@ -1074,7 +1074,7 @@
    "role": "checks",
    "label": "Checks",
    "w": 1800,
-   "h": 761
+   "h": 669
   }
  ],
  "working-capital": [

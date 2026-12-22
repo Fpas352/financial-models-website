@@ -239,8 +239,8 @@
   ]
  },
  "budget-variance": {
-  "tabs": 17,
-  "checks": 70,
+  "tabs": 21,
+  "checks": 47,
   "failing": 0,
   "scenarios": [
    "Base",
@@ -249,47 +249,43 @@
   ]
  },
  "rolling-forecast": {
-  "tabs": 17,
-  "checks": 45,
+  "tabs": 19,
+  "checks": 34,
   "failing": 0,
   "scenarios": [
    "Base",
    "Upside",
-   "Downside",
-   "Stress"
+   "Downside"
   ]
  },
  "budget-forecast": {
-  "tabs": 17,
-  "checks": 47,
+  "tabs": 26,
+  "checks": 41,
   "failing": 0,
   "scenarios": [
    "Base",
    "Upside",
-   "Downside",
-   "Stress"
+   "Downside"
   ]
  },
  "cost-control": {
-  "tabs": 17,
-  "checks": 52,
+  "tabs": 24,
+  "checks": 36,
   "failing": 0,
   "scenarios": [
    "Base",
    "Upside",
-   "Downside",
-   "Stress"
+   "Downside"
   ]
  },
  "management-accounts": {
-  "tabs": 17,
-  "checks": 50,
+  "tabs": 27,
+  "checks": 54,
   "failing": 0,
   "scenarios": [
    "Base",
    "Upside",
-   "Downside",
-   "Stress"
+   "Downside"
   ]
  },
  "working-capital": {
